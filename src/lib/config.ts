@@ -42,11 +42,14 @@ export const config = {
 
   storageDriver: env("STORAGE_DRIVER", "local") as StorageDriver,
   storageLocalPath: env("STORAGE_LOCAL_PATH", "./storage"),
-  r2Endpoint: env("R2_ENDPOINT", ""),
-  r2AccessKeyId: env("R2_ACCESS_KEY_ID", ""),
-  r2SecretAccessKey: env("R2_SECRET_ACCESS_KEY", ""),
-  r2Bucket: env("R2_BUCKET", ""),
+  // S3-compatible storage: Cloudflare R2, or Neon Object Storage (AWS_* vars
+  // pulled by `neon deploy`). R2_* overrides take precedence.
+  r2Endpoint: env("R2_ENDPOINT", env("AWS_ENDPOINT_URL_S3", "")),
+  r2AccessKeyId: env("R2_ACCESS_KEY_ID", env("AWS_ACCESS_KEY_ID", "")),
+  r2SecretAccessKey: env("R2_SECRET_ACCESS_KEY", env("AWS_SECRET_ACCESS_KEY", "")),
+  r2Bucket: env("R2_BUCKET", "zemlabs-documents"),
   r2PublicUrl: env("R2_PUBLIC_URL", ""),
+  s3Region: env("R2_REGION", env("AWS_REGION", "auto")),
 
   queueDriver: env("QUEUE_DRIVER", "local") as QueueDriver,
   redisUrl: env("REDIS_URL", ""),

@@ -6,8 +6,10 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 function s3Client() {
   return new S3Client({
-    region: "auto",
+    region: config.s3Region,
     endpoint: config.r2Endpoint,
+    // Neon Object Storage (and R2) require path-style addressing.
+    forcePathStyle: true,
     credentials: { accessKeyId: config.r2AccessKeyId ?? "", secretAccessKey: config.r2SecretAccessKey ?? "" },
   });
 }

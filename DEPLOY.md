@@ -33,12 +33,24 @@ The seed creates the demo organization, company record and users
 (`admin@zemlabs` / `Zemlabs@123`, plus `superadmin@zemlabs` with MFA).
 **Change or remove the demo users before real use.**
 
-## 2. Storage (Cloudflare R2)
+## 2. Storage (Neon Object Storage or Cloudflare R2)
 
-Vercel's filesystem is ephemeral, so generated PDFs must go to object storage.
+This workspace uses **Neon Object Storage** (S3-compatible), already provisioned:
+`zemlabs-documents` is declared in `neon.ts` and created with `neon deploy`.
+`neon deploy` also pulled the credentials into `.env`
+(`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`,
+`AWS_REGION`) plus `R2_BUCKET=zemlabs-documents`.
 
-1. Create an R2 bucket (e.g. `zemlabs-documents`).
-2. Create an API token with Object Read/Write.
+For Vercel, add those five variables plus `STORAGE_DRIVER=s3`.
+
+<details>
+<summary>Alternative: Cloudflare R2</summary>
+
+Create an R2 bucket + API token and set `STORAGE_DRIVER=s3`, `R2_ENDPOINT`,
+`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`. The `R2_*` variables
+override the `AWS_*` fallbacks in `src/lib/config.ts`.
+
+</details>
 
 ## 3. Vercel
 
@@ -59,9 +71,10 @@ Vercel's filesystem is ephemeral, so generated PDFs must go to object storage.
 | `JWT_REMEMBER_EXPIRES_IN` | `720h` |
 | `SEED_ENABLED` | `false` |
 | `STORAGE_DRIVER` | `s3` |
-| `R2_ENDPOINT` | `https://<account-id>.r2.cloudflarestorage.com` |
-| `R2_ACCESS_KEY_ID` | from R2 token |
-| `R2_SECRET_ACCESS_KEY` | from R2 token |
+| `AWS_ACCESS_KEY_ID` | from `.env` (Neon Object Storage) |
+| `AWS_SECRET_ACCESS_KEY` | from `.env` |
+| `AWS_ENDPOINT_URL_S3` | from `.env` |
+| `AWS_REGION` | from `.env` |
 | `R2_BUCKET` | `zemlabs-documents` |
 | `QUEUE_DRIVER` | `local` |
 | `PDF_WORKER_CONCURRENCY` | `1` |
@@ -83,7 +96,8 @@ codebase; leave `AUTH_PROVIDER=local` and `QUEUE_DRIVER=local`.
    fields print as blanks on PDFs.
 4. Create a client and a project with services.
 5. Generate a quotation from the wizard; the worker runs inside the request
-   (60s cap) and the PDF is stored in R2. Download it and confirm layout.
+   (60s cap) and the PDF is stored in Neon Object Storage. Download it and
+   confirm layout.
 6. Generate an invoice and a receipt.
 
 ## Local development
