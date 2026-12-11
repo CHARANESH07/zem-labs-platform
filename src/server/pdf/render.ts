@@ -7,7 +7,22 @@ let browser: Browser | null = null;
 
 export async function getBrowser(): Promise<Browser> {
   if (browser) return browser;
-  browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
+
+  // Vercel functions ship no browser: extract the serverless Chromium build to
+  // /tmp and drive it with playwright-core.
+  if (process.env.VERCEL) {
+    const [{ chromium: playwrightCore }, sparticuz] = await Promise.all([
+      import("playwright-core"),
+      import("@sparticuz/chromium"),
+    ]);
+    browser = (await playwrightCore.launch({
+      executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || (await sparticuz.default.executablePath()),
+      args: [...sparticuz.default.args, "--no-sandbox", "--disable-setuid-sandbox"],
+      headless: true,
+    })) as unknown as Browser;
+  } else {
+    browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
+  }
   return browser;
 }
 
