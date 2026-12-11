@@ -5,9 +5,7 @@ import { prisma } from "@/lib/prisma";
 
 let browser: Browser | null = null;
 
-export async function getBrowser(): Promise<Browser> {
-  if (browser) return browser;
-
+async function launchBrowser(): Promise<Browser> {
   // Vercel functions ship no browser: extract the serverless Chromium build to
   // /tmp and drive it with playwright-core.
   if (process.env.VERCEL) {
@@ -15,14 +13,23 @@ export async function getBrowser(): Promise<Browser> {
       import("playwright-core"),
       import("@sparticuz/chromium"),
     ]);
-    browser = (await playwrightCore.launch({
+    return (await playwrightCore.launch({
       executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || (await sparticuz.default.executablePath()),
       args: [...sparticuz.default.args, "--no-sandbox", "--disable-setuid-sandbox"],
       headless: true,
     })) as unknown as Browser;
-  } else {
-    browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
   }
+  return chromium.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] });
+}
+
+export async function getBrowser(): Promise<Browser> {
+  // Serverless containers freeze between requests, which can leave a cached
+  // Chromium process dead on the next invocation. Launch one per render there;
+  // reuse only for local dev.
+  if (process.env.VERCEL) return launchBrowser();
+
+  if (browser?.isConnected()) return browser;
+  browser = await launchBrowser();
   return browser;
 }
 
@@ -60,20 +67,25 @@ export async function renderDocumentToPdf(input: RenderInput): Promise<Buffer> {
 
   const br = await getBrowser();
   const page = await br.newPage();
-  await page.setContent(html, { waitUntil: "networkidle" });
+  try {
+    // Templates are fully inlined (no external assets), so `load` is enough;
+    // `networkidle` can stall on a hung request until the platform timeout.
+    await page.setContent(html, { waitUntil: "load", timeout: 30_000 });
 
-  // Pages are full-A4 `.page` divs with their own padding (40pt/45.4pt), so the
-  // PDF margin must be zero — a non-zero margin would shrink the printable area
-  // and overflow the fixed-width content.
-  const pdf = await page.pdf({
-    format: "A4",
-    printBackground: true,
-    margin: { top: "0", right: "0", bottom: "0", left: "0" },
-    preferCSSPageSize: true,
-  });
-
-  await page.close();
-  return Buffer.from(pdf);
+    // Pages are full-A4 `.page` divs with their own padding (40pt/45.4pt), so the
+    // PDF margin must be zero — a non-zero margin would shrink the printable area
+    // and overflow the fixed-width content.
+    const pdf = await page.pdf({
+      format: "A4",
+      printBackground: true,
+      margin: { top: "0", right: "0", bottom: "0", left: "0" },
+      preferCSSPageSize: true,
+    });
+    return Buffer.from(pdf);
+  } finally {
+    await page.close().catch(() => {});
+    if (process.env.VERCEL) await br.close().catch(() => {});
+  }
 }
 
 // Import templates (lazy to avoid circular)

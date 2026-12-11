@@ -12,8 +12,9 @@ import { AppError } from "@/lib/errors";
 import { generateDocumentJob } from "@/server/jobs/pdf-queue";
 import { computeTaxPaise } from "@/lib/tax";
 
-// A cold Chromium start plus rendering can take ~30s; Vercel Hobby caps at 60.
-export const maxDuration = 60;
+// A cold Chromium start plus rendering can take a while; Hobby allows 300s
+// with Fluid compute, so leave generous headroom for cold starts.
+export const maxDuration = 300;
 
 const TYPE_PREFIX: Record<string, string> = {
   quotation: "QUOTATION",

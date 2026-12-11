@@ -96,7 +96,8 @@ codebase; leave `AUTH_PROVIDER=local` and `QUEUE_DRIVER=local`.
    fields print as blanks on PDFs.
 4. Create a client and a project with services.
 5. Generate a quotation from the wizard; the worker runs inside the request
-   (60s cap) and the PDF is stored in Neon Object Storage. Download it and
+   (300s cap on Hobby with Fluid compute) and the PDF is stored in Neon Object
+   Storage. Download it and
    confirm layout.
 6. Generate an invoice and a receipt.
 
