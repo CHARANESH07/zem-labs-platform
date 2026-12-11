@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Command Center | ZEM Labs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --color-success: #10B981;
+            --color-warning: #F59E0B;
+            --color-error: #EF4444;
+            --color-neutral-50: #F5F7F9;
+            --color-neutral-100: #EFF1F3;
+            --color-neutral-200: #E2E4E6;
+            --color-text-primary: #1F2937;
+            --color-text-secondary: #6B7280;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            color: var(--color-text-primary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .sidebar-active {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(13,15,20,.08), 0 1px 1px rgba(13,15,20,.05);
+            color: var(--color-navy);
+        }
+
+        .sidebar-active iconify-icon {
+            color: var(--color-navy);
+        }
+
+        .kpi-card-divider {
+            border-left: 1px solid var(--color-neutral-200);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        /* Golden Ratio Helper: Sidebar 280px / Main ~1160px at 1440px viewport */
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex bg-white overflow-hidden" data-sd-id="1">
+        
+        <!-- Sidebar Navigation (280px) -->
+        <aside id="sidebar" class="w-[280px] h-screen bg-[#F5F7F9] border-r border-[#E2E4E6] flex flex-col shrink-0 z-50 transition-all duration-300" data-sd-id="2">
+            <!-- Brand Block -->
+            <div class="px-[18px] pt-[19px] mb-8" data-sd-id="3">
+                <div class="flex items-center gap-3" data-sd-id="4">
+                    <div class="w-12 h-12 bg-[#1A1D25] rounded-[14px] flex items-center justify-center p-2 shadow-lg" data-sd-id="5">
+                        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs Logo" class="w-full h-full object-contain" data-sd-id="6">
+                    </div>
+                    <div data-sd-id="7">
+                        <h2 class="text-[16px] leading-[22px] font-semibold text-[#1A1F3A]" data-sd-id="8">ZEM Labs</h2>
+                        <p class="text-[14px] leading-[20px] text-[#9BA0A6]" data-sd-id="9">Command Center</p>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-selector-vertical" class="ml-auto text-[#9BA0A6]"></iconify-icon>
+                </div>
+            </div>
+
+            <!-- Search Field -->
+            <div class="px-[18px] mb-6" data-sd-id="10">
+                <div class="relative group" data-sd-id="11">
+                    <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-[#9BA0A6]"></iconify-icon>
+                    <input type="text" placeholder="Search projects..." class="w-full h-[38px] pl-10 pr-4 bg-[#EFF1F3] border-none rounded-[10px] text-[14px] focus:ring-2 focus:ring-[#0066FF]/20 outline-none" data-sd-id="12">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 bg-white px-1.5 py-0.5 rounded-[6px] text-[10px] text-[#9BA0A6] border border-[#E2E4E6]" data-sd-id="13">/</span>
+                </div>
+            </div>
+
+            <!-- Nav List -->
+            <nav class="flex-1 px-[18px] space-y-1" data-sd-id="14">
+                <a href="#" id="nav-dashboard" class="flex items-center gap-2 h-[38px] px-3 rounded-[10px] sidebar-active text-[14px] font-medium transition-all" data-sd-id="15">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-[16px]"></iconify-icon>
+                    <span data-sd-id="16">Dashboard</span>
+                </a>
+                <a href="#" id="nav-clients" class="flex items-center gap-2 h-[38px] px-3 rounded-[10px] text-[#4E525A] hover:bg-white/50 text-[14px] transition-all" data-sd-id="17">
+                    <iconify-icon icon="lucide:users" class="text-[16px]"></iconify-icon>
+                    <span data-sd-id="18">Clients</span>
+                </a>
+                <a href="#" id="nav-projects" class="flex items-center gap-2 h-[38px] px-3 rounded-[10px] text-[#4E525A] hover:bg-white/50 text-[14px] transition-all" data-sd-id="19">
+                    <iconify-icon icon="lucide:folder-kanban" class="text-[16px]"></iconify-icon>
+                    <span data-sd-id="20">Projects</span>
+                    <span class="ml-auto bg-white px-2 py-0.5 rounded-[6px] text-[12px] text-[#6B7280] shadow-sm" data-sd-id="21">12</span>
+                </a>
+                <a href="#" id="nav-documents" class="flex items-center gap-2 h-[38px] px-3 rounded-[10px] text-[#4E525A] hover:bg-white/50 text-[14px] transition-all" data-sd-id="22">
+                    <iconify-icon icon="lucide:file-text" class="text-[16px]"></iconify-icon>
+                    <span data-sd-id="23">Documents</span>
+                </a>
+                <a href="#" id="nav-sow" class="flex items-center gap-2 h-[38px] px-3 rounded-[10px] text-[#4E525A] hover:bg-white/50 text-[14px] transition-all" data-sd-id="24">
+                    <iconify-icon icon="lucide:clipboard-list" class="text-[16px]"></iconify-icon>
+                    <span data-sd-id="25">SOW</span>
+                </a>
+                <a href="#" id="nav-activity" class="flex items-center gap-2 h-[38px] px-3 rounded-[10px] text-[#4E525A] hover:bg-white/50 text-[14px] transition-all" data-sd-id="26">
+                    <iconify-icon icon="lucide:activity" class="text-[16px]"></iconify-icon>
+                    <span data-sd-id="27">Project Activity</span>
+                </a>
+            </nav>
+
+            <!-- User Block -->
+            <div class="p-[18px] border-t border-[#E2E4E6]" data-sd-id="28">
+                <div class="flex items-center gap-3" data-sd-id="29">
+                    <div class="relative" data-sd-id="30">
+                        <div class="w-10 h-10 rounded-full bg-[#E2E4E6] flex items-center justify-center font-bold text-[#1A1F3A]" data-sd-id="31">SZ</div>
+                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-[#10B981] border-2 border-[#F5F7F9] rounded-full" data-sd-id="32"></div>
+                    </div>
+                    <div data-sd-id="33">
+                        <p class="text-[14px] font-semibold text-[#1A1F3A]" data-sd-id="34">Stephen Z.</p>
+                        <p class="text-[12px] text-[#6B7280]" data-sd-id="35">Project Manager</p>
+                    </div>
+                    <button id="user-menu-btn" class="ml-auto text-[#9BA0A6] hover:text-[#1A1F3A]" data-sd-id="36">
+                        <iconify-icon icon="lucide:settings-2"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-y-auto no-scrollbar" data-sd-id="37">
+            
+            <!-- Header (67px) -->
+            <header class="h-[67px] px-8 border-b border-[#E2E4E6] flex items-center justify-between sticky top-0 bg-white z-40" data-sd-id="38">
+                <div class="flex items-center gap-4" data-sd-id="39">
+                    <h1 class="text-[23.5px] font-semibold tracking-tight text-[#1A1F3A]" data-sd-id="40">PM Command Center</h1>
+                    <span class="bg-[#F5F7F9] text-[#6B7280] px-3 py-1 rounded-full text-[12px] font-medium border border-[#E2E4E6]" data-sd-id="41">Q3 Focus</span>
+                </div>
+                <div class="flex items-center gap-5" data-sd-id="42">
+                    <div class="flex items-center gap-6 text-[#4E525A]" data-sd-id="43">
+                        <button id="header-help" class="hover:text-[#1A1F3A] transition-colors" data-sd-id="44"><iconify-icon icon="lucide:help-circle" class="text-[20px]"></iconify-icon></button>
+                        <button id="header-notifications" class="hover:text-[#1A1F3A] transition-colors relative" data-sd-id="45">
+                            <iconify-icon icon="lucide:bell" class="text-[20px]"></iconify-icon>
+                            <span class="absolute -top-1 -right-1 w-2 h-2 bg-[#EF4444] rounded-full ring-2 ring-white" data-sd-id="46"></span>
+                        </button>
+                        <button id="header-theme" class="hover:text-[#1A1F3A] transition-colors" data-sd-id="47"><iconify-icon icon="lucide:sun" class="text-[20px]"></iconify-icon></button>
+                    </div>
+                    <div class="h-6 w-px bg-[#E2E4E6]" data-sd-id="48"></div>
+                    <button id="quick-action-add" class="btn-primary h-[38px] px-4 rounded-[10px] text-white text-[14px] font-semibold flex items-center gap-2 shadow-lg shadow-blue-500/20" data-sd-id="49">
+                        <iconify-icon icon="lucide:plus"></iconify-icon>
+                        <span data-sd-id="50">New Milestone</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- KPI Strip (112px) -->
+            <section class="border-b border-[#E2E4E6] flex flex-wrap lg:flex-nowrap" data-sd-id="51">
+                <!-- KPI 1 -->
+                <div class="flex-1 min-w-[200px] h-[112px] p-6" data-sd-id="52">
+                    <p class="text-[12.5px] text-[#6B7280] mb-2 uppercase tracking-wider font-semibold" data-sd-id="53">Assigned Projects</p>
+                    <div class="flex items-end justify-between" data-sd-id="54">
+                        <h3 class="text-[31.5px] font-bold leading-none text-[#1A1F3A]" data-sd-id="55">12</h3>
+                        <span class="flex items-center gap-1 text-[#10B981] bg-[#E2F4E6] px-2 py-0.5 rounded-full text-[12px] font-semibold" data-sd-id="56">
+                            <iconify-icon icon="lucide:trend-up"></iconify-icon> 2
+                        </span>
+                    </div>
+                </div>
+                <!-- KPI 2 -->
+                <div class="flex-1 min-w-[200px] h-[112px] p-6 kpi-card-divider" data-sd-id="57">
+                    <p class="text-[12.5px] text-[#6B7280] mb-2 uppercase tracking-wider font-semibold" data-sd-id="58">In-Progress / Testing</p>
+                    <div class="flex items-end justify-between" data-sd-id="59">
+                        <div class="flex items-baseline gap-2" data-sd-id="60">
+                            <h3 class="text-[31.5px] font-bold leading-none text-[#1A1F3A]" data-sd-id="61">5</h3>
+                            <span class="text-[16px] text-[#9BA0A6]" data-sd-id="62">/ 2</span>
+                        </div>
+                        <div class="flex items-center -space-x-2" data-sd-id="63">
+                            <div class="w-6 h-6 rounded-full bg-blue-100 border-2 border-white" data-sd-id="64"></div>
+                            <div class="w-6 h-6 rounded-full bg-blue-200 border-2 border-white" data-sd-id="65"></div>
+                            <div class="w-6 h-6 rounded-full bg-blue-300 border-2 border-white flex items-center justify-center text-[8px] font-bold" data-sd-id="66">+2</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- KPI 3 -->
+                <div class="flex-1 min-w-[200px] h-[112px] p-6 kpi-card-divider" data-sd-id="67">
+                    <p class="text-[12.5px] text-[#6B7280] mb-2 uppercase tracking-wider font-semibold" data-sd-id="68">Upcoming Milestones</p>
+                    <div class="flex items-end justify-between" data-sd-id="69">
+                        <h3 class="text-[31.5px] font-bold leading-none text-[#1A1F3A]" data-sd-id="70">8</h3>
+                        <span class="bg-[#EFF1F3] text-[#4E525A] px-3 py-1 rounded-[7px] text-[12px] font-medium border border-[#D2D5D9]" data-sd-id="71">Next: 48h</span>
+                    </div>
+                </div>
+                <!-- KPI 4 -->
+                <div class="flex-1 min-w-[200px] h-[112px] p-6 kpi-card-divider bg-red-50/30" data-sd-id="72">
+                    <p class="text-[12.5px] text-[#EF4444] mb-2 uppercase tracking-wider font-semibold" data-sd-id="73">Critical Risks</p>
+                    <div class="flex items-end justify-between" data-sd-id="74">
+                        <h3 class="text-[31.5px] font-bold leading-none text-[#1A1F3A]" data-sd-id="75">2</h3>
+                        <iconify-icon icon="lucide:alert-triangle" class="text-[#EF4444] text-[24px]"></iconify-icon>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Content -->
+            <div class="p-8 space-y-8" data-sd-id="76">
+                
+                <!-- Quick Actions Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4" data-sd-id="77">
+                    <button id="btn-projects" class="flex flex-col items-center justify-center p-4 bg-white border border-[#E2E4E6] rounded-[14px] hover:border-[#0066FF] hover:bg-[#F5F7F9] transition-all group" data-sd-id="78">
+                        <iconify-icon icon="lucide:folder-open" class="text-[24px] mb-2 text-[#6B7280] group-hover:text-[#0066FF]"></iconify-icon>
+                        <span class="text-[12px] font-semibold text-[#4E525A]" data-sd-id="79">All Projects</span>
+                    </button>
+                    <button id="btn-milestone" class="flex flex-col items-center justify-center p-4 bg-white border border-[#E2E4E6] rounded-[14px] hover:border-[#0066FF] hover:bg-[#F5F7F9] transition-all group" data-sd-id="80">
+                        <iconify-icon icon="lucide:calendar-plus" class="text-[24px] mb-2 text-[#6B7280] group-hover:text-[#0066FF]"></iconify-icon>
+                        <span class="text-[12px] font-semibold text-[#4E525A]" data-sd-id="81">Milestones</span>
+                    </button>
+                    <button id="btn-scope" class="flex flex-col items-center justify-center p-4 bg-white border border-[#E2E4E6] rounded-[14px] hover:border-[#0066FF] hover:bg-[#F5F7F9] transition-all group" data-sd-id="82">
+                        <iconify-icon icon="lucide:file-edit" class="text-[24px] mb-2 text-[#6B7280] group-hover:text-[#0066FF]"></iconify-icon>
+                        <span class="text-[12px] font-semibold text-[#4E525A]" data-sd-id="83">Update Scope</span>
+                    </button>
+                    <button id="btn-docs" class="flex flex-col items-center justify-center p-4 bg-white border border-[#E2E4E6] rounded-[14px] hover:border-[#0066FF] hover:bg-[#F5F7F9] transition-all group" data-sd-id="84">
+                        <iconify-icon icon="lucide:file-text" class="text-[24px] mb-2 text-[#6B7280] group-hover:text-[#0066FF]"></iconify-icon>
+                        <span class="text-[12px] font-semibold text-[#4E525A]" data-sd-id="85">Documents</span>
+                    </button>
+                    <button id="btn-timeline" class="flex flex-col items-center justify-center p-4 bg-white border border-[#E2E4E6] rounded-[14px] hover:border-[#0066FF] hover:bg-[#F5F7F9] transition-all group" data-sd-id="86">
+                        <iconify-icon icon="lucide:gantt-chart" class="text-[24px] mb-2 text-[#6B7280] group-hover:text-[#0066FF]"></iconify-icon>
+                        <span class="text-[12px] font-semibold text-[#4E525A]" data-sd-id="87">Full Timeline</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" data-sd-id="88">
+                    
+                    <!-- Main Timeline (Golden Ratio Focus: 2/3) -->
+                    <div class="lg:col-span-2 space-y-6" data-sd-id="89">
+                        <div class="bg-white border border-[#E2E4E6] rounded-[24px] overflow-hidden shadow-sm" data-sd-id="90">
+                            <div class="px-6 py-5 border-b border-[#E2E4E6] flex items-center justify-between" data-sd-id="91">
+                                <h3 class="text-[18px] font-semibold text-[#1A1F3A]" data-sd-id="92">Milestone Roadmap</h3>
+                                <div class="flex gap-2" data-sd-id="93">
+                                    <button class="text-[#6B7280] hover:text-[#1A1F3A]" data-sd-id="94"><iconify-icon icon="lucide:chevron-left"></iconify-icon></button>
+                                    <span class="text-[14px] font-medium text-[#1A1F3A]" data-sd-id="95">July - August 2025</span>
+                                    <button class="text-[#6B7280] hover:text-[#1A1F3A]" data-sd-id="96"><iconify-icon icon="lucide:chevron-right"></iconify-icon></button>
+                                </div>
+                            </div>
+                            <div class="p-6" data-sd-id="97">
+                                <div class="space-y-8" data-sd-id="98">
+                                    <!-- Project 1 Timeline -->
+                                    <div class="relative" data-sd-id="99">
+                                        <div class="flex items-center justify-between mb-3" data-sd-id="100">
+                                            <div class="flex items-center gap-2" data-sd-id="101">
+                                                <div class="w-2 h-2 rounded-full bg-[#0066FF]" data-sd-id="102"></div>
+                                                <span class="text-[14px] font-semibold text-[#1A1F3A]" data-sd-id="103">Enterprise CRM Upgrade</span>
+                                                <span class="text-[12px] text-[#9BA0A6]" data-sd-id="104">• TechCorp Int.</span>
+                                            </div>
+                                            <span class="text-[12px] font-medium text-[#10B981]" data-sd-id="105">75% Complete</span>
+                                        </div>
+                                        <div class="h-[40px] w-full bg-[#F5F7F9] rounded-[10px] relative overflow-hidden" data-sd-id="106">
+                                            <div class="absolute left-0 top-0 h-full w-[75%] bg-gradient-to-r from-[#0066FF] to-[#00A8FF] rounded-[10px]" data-sd-id="107"></div>
+                                            <!-- Milestones as dots -->
+                                            <div class="absolute left-[20%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-2 border-[#0066FF] shadow-sm z-10" title="Discovery Done" data-sd-id="108"></div>
+                                            <div class="absolute left-[50%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-2 border-[#0066FF] shadow-sm z-10" title="API Ready" data-sd-id="109"></div>
+                                            <div class="absolute left-[85%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-2 border-[#9BA0A6] shadow-sm z-10" title="Deployment Pending" data-sd-id="110"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Project 2 Timeline -->
+                                    <div class="relative" data-sd-id="111">
+                                        <div class="flex items-center justify-between mb-3" data-sd-id="112">
+                                            <div class="flex items-center gap-2" data-sd-id="113">
+                                                <div class="w-2 h-2 rounded-full bg-[#F59E0B]" data-sd-id="114"></div>
+                                                <span class="text-[14px] font-semibold text-[#1A1F3A]" data-sd-id="115">AI Integration Layer</span>
+                                                <span class="text-[12px] text-[#9BA0A6]" data-sd-id="116">• Nexus Data</span>
+                                            </div>
+                                            <span class="text-[12px] font-medium text-[#F59E0B]" data-sd-id="117">32% Complete</span>
+                                        </div>
+                                        <div class="h-[40px] w-full bg-[#F5F7F9] rounded-[10px] relative overflow-hidden" data-sd-id="118">
+                                            <div class="absolute left-0 top-0 h-full w-[32%] bg-[#F59E0B] rounded-[10px]" data-sd-id="119"></div>
+                                            <div class="absolute left-[15%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-2 border-[#F59E0B] shadow-sm z-10" data-sd-id="120"></div>
+                                            <div class="absolute left-[60%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-2 border-[#9BA0A6] shadow-sm z-10" data-sd-id="121"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Project 3 Timeline -->
+                                    <div class="relative" data-sd-id="122">
+                                        <div class="flex items-center justify-between mb-3" data-sd-id="123">
+                                            <div class="flex items-center gap-2" data-sd-id="124">
+                                                <div class="w-2 h-2 rounded-full bg-[#EF4444]" data-sd-id="125"></div>
+                                                <span class="text-[14px] font-semibold text-[#1A1F3A]" data-sd-id="126">Cloud Migration Stage 2</span>
+                                                <span class="text-[12px] text-[#9BA0A6]" data-sd-id="127">• Global Logistics</span>
+                                            </div>
+                                            <span class="text-[12px] font-medium text-[#EF4444]" data-sd-id="128">Delayed</span>
+                                        </div>
+                                        <div class="h-[40px] w-full bg-[#F5F7F9] rounded-[10px] relative overflow-hidden" data-sd-id="129">
+                                            <div class="absolute left-0 top-0 h-full w-[12%] bg-[#EF4444] rounded-[10px]" data-sd-id="130"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Projects List -->
+                        <div class="bg-white border border-[#E2E4E6] rounded-[24px] shadow-sm" data-sd-id="131">
+                            <div class="px-6 py-5 border-b border-[#E2E4E6] flex items-center justify-between" data-sd-id="132">
+                                <h3 class="text-[18px] font-semibold text-[#1A1F3A]" data-sd-id="133">Active Portfolio</h3>
+                                <button id="view-all-projects" class="text-[#0066FF] text-[13px] font-semibold hover:underline" data-sd-id="134">View All</button>
+                            </div>
+                            <div class="overflow-x-auto" data-sd-id="135">
+                                <table class="w-full text-left" data-sd-id="136">
+                                    <thead data-sd-id="137">
+                                        <tr class="bg-[#F5F7F9] text-[#6B7280] text-[12px] uppercase tracking-wider font-semibold border-b border-[#E2E4E6]" data-sd-id="138">
+                                            <th class="px-6 py-3" data-sd-id="139">Project</th>
+                                            <th class="px-6 py-3" data-sd-id="140">Health</th>
+                                            <th class="px-6 py-3" data-sd-id="141">Next Milestone</th>
+                                            <th class="px-6 py-3" data-sd-id="142">Team</th>
+                                            <th class="px-6 py-3" data-sd-id="143"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#E2E4E6]" data-sd-id="144">
+                                        <tr class="hover:bg-[#F5F7F9] transition-colors" data-sd-id="145">
+                                            <td class="px-6 py-4" data-sd-id="146">
+                                                <p class="text-[14px] font-semibold text-[#1A1F3A]" data-sd-id="147">Mobile App Launch</p>
+                                                <p class="text-[12px] text-[#9BA0A6]" data-sd-id="148">RetailX Group</p>
+                                            </td>
+                                            <td class="px-6 py-4" data-sd-id="149">
+                                                <span class="bg-[#E2F4E6] text-[#147A3A] px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide" data-sd-id="150">Excellent</span>
+                                            </td>
+                                            <td class="px-6 py-4 text-[13px] text-[#4E525A]" data-sd-id="151">User Testing (Aug 15)</td>
+                                            <td class="px-6 py-4" data-sd-id="152">
+                                                <div class="flex -space-x-2" data-sd-id="153">
+                                                    <div class="w-7 h-7 rounded-full bg-blue-500 border-2 border-white" data-sd-id="154"></div>
+                                                    <div class="w-7 h-7 rounded-full bg-indigo-500 border-2 border-white" data-sd-id="155"></div>
+                                                    <div class="w-7 h-7 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-[8px] font-bold" data-sd-id="156">+4</div>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4 text-right" data-sd-id="157">
+                                                <button class="text-[#9BA0A6] hover:text-[#1A1F3A]" data-sd-id="158"><iconify-icon icon="lucide:more-horizontal"></iconify-icon></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-[#F5F7F9] transition-colors" data-sd-id="159">
+                                            <td class="px-6 py-4" data-sd-id="160">
+                                                <p class="text-[14px] font-semibold text-[#1A1F3A]" data-sd-id="161">Security Audit V2</p>
+                                                <p class="text-[12px] text-[#9BA0A6]" data-sd-id="162">FinServe Corp</p>
+                                            </td>
+                                            <td class="px-6 py-4" data-sd-id="163">
+                                                <span class="bg-[#FBF0DA] text-[#A66A08] px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide" data-sd-id="164">Risk</span>
+                                            </td>
+                                            <td class="px-6 py-4 text-[13px] text-[#4E525A]" data-sd-id="165">Doc Review (Pending)</td>
+                                            <td class="px-6 py-4" data-sd-id="166">
+                                                <div class="flex -space-x-2" data-sd-id="167">
+                                                    <div class="w-7 h-7 rounded-full bg-purple-500 border-2 border-white" data-sd-id="168"></div>
+                                                    <div class="w-7 h-7 rounded-full bg-red-400 border-2 border-white" data-sd-id="169"></div>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4 text-right" data-sd-id="170">
+                                                <button class="text-[#9BA0A6] hover:text-[#1A1F3A]" data-sd-id="171"><iconify-icon icon="lucide:more-horizontal"></iconify-icon></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar Content (Golden Ratio: 1/3) -->
+                    <div class="space-y-6" data-sd-id="172">
+                        
+                        <!-- Pending Actions -->
+                        <div class="bg-white border border-[#E2E4E6] rounded-[24px] shadow-sm p-6" data-sd-id="173">
+                            <h3 class="text-[16px] font-semibold text-[#1A1F3A] mb-4" data-sd-id="174">Pending Scope Decisions</h3>
+                            <div class="space-y-4" data-sd-id="175">
+                                <div class="p-3 bg-amber-50 rounded-[12px] border border-amber-100" data-sd-id="176">
+                                    <div class="flex justify-between items-start mb-2" data-sd-id="177">
+                                        <span class="text-[11px] font-bold text-amber-600 uppercase" data-sd-id="178">Input Required</span>
+                                        <span class="text-[10px] text-amber-500" data-sd-id="179">2h ago</span>
+                                    </div>
+                                    <p class="text-[13px] text-amber-900 font-medium mb-2" data-sd-id="180">Service Catalog Expansion Scope</p>
+                                    <button class="text-[12px] font-bold text-amber-600 hover:underline" data-sd-id="181">Review Details →</button>
+                                </div>
+                                <div class="p-3 bg-[#F5F7F9] rounded-[12px] border border-[#E2E4E6]" data-sd-id="182">
+                                    <div class="flex justify-between items-start mb-2" data-sd-id="183">
+                                        <span class="text-[11px] font-bold text-[#6B7280] uppercase" data-sd-id="184">Waiting for Client</span>
+                                        <span class="text-[10px] text-[#9BA0A6]" data-sd-id="185">Yesterday</span>
+                                    </div>
+                                    <p class="text-[13px] text-[#1A1F3A] font-medium mb-2" data-sd-id="186">Payment Gateway v3 Specs</p>
+                                    <button class="text-[12px] font-bold text-[#0066FF] hover:underline" data-sd-id="187">Send Reminder</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="bg-white border border-[#E2E4E6] rounded-[24px] shadow-sm p-6" data-sd-id="188">
+                            <h3 class="text-[16px] font-semibold text-[#1A1F3A] mb-4" data-sd-id="189">Project Activity</h3>
+                            <div class="relative space-y-6 before:absolute before:left-[11px] before:top-2 before:bottom-0 before:w-0.5 before:bg-[#EFF1F3]" data-sd-id="190">
+                                <div class="relative flex gap-4" data-sd-id="191">
+                                    <div class="w-6 h-6 rounded-full bg-[#10B981] flex items-center justify-center border-4 border-white z-10" data-sd-id="192">
+                                        <iconify-icon icon="lucide:check" class="text-white text-[10px]"></iconify-icon>
+                                    </div>
+                                    <div data-sd-id="193">
+                                        <p class="text-[13px] text-[#1A1F3A]" data-sd-id="194"><span class="font-semibold" data-sd-id="195">Sarah M.</span> completed Milestone <span class="text-[#0066FF]" data-sd-id="196">Design V1</span></p>
+                                        <p class="text-[11px] text-[#9BA0A6]" data-sd-id="197">15 mins ago • TechCorp Project</p>
+                                    </div>
+                                </div>
+                                <div class="relative flex gap-4" data-sd-id="198">
+                                    <div class="w-6 h-6 rounded-full bg-[#0066FF] flex items-center justify-center border-4 border-white z-10" data-sd-id="199">
+                                        <iconify-icon icon="lucide:file-text" class="text-white text-[10px]"></iconify-icon>
+                                    </div>
+                                    <div data-sd-id="200">
+                                        <p class="text-[13px] text-[#1A1F3A]" data-sd-id="201"><span class="font-semibold" data-sd-id="202">Internal Job</span> generated document <span class="text-[#0066FF]" data-sd-id="203">SOW_RetailX_v2.pdf</span></p>
+                                        <p class="text-[11px] text-[#9BA0A6]" data-sd-id="204">1 hour ago • Auto-Generated</p>
+                                    </div>
+                                </div>
+                                <div class="relative flex gap-4" data-sd-id="205">
+                                    <div class="w-6 h-6 rounded-full bg-[#F59E0B] flex items-center justify-center border-4 border-white z-10" data-sd-id="206">
+                                        <iconify-icon icon="lucide:message-square" class="text-white text-[10px]"></iconify-icon>
+                                    </div>
+                                    <div data-sd-id="207">
+                                        <p class="text-[13px] text-[#1A1F3A]" data-sd-id="208"><span class="font-semibold" data-sd-id="209">John D.</span> flagged a dependency risk</p>
+                                        <p class="text-[11px] text-[#9BA0A6]" data-sd-id="210">3 hours ago • Cloud Migration</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="view-full-activity" class="w-full mt-6 py-2 rounded-[10px] bg-[#F5F7F9] text-[13px] font-semibold text-[#4E525A] hover:bg-[#E2E4E6] transition-colors" data-sd-id="211">View All Activity</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Action Theme Switcher -->
+    <div class="fixed bottom-6 right-6 flex items-center bg-white/80 backdrop-blur border border-[#E2E4E6] p-1.5 rounded-full shadow-2xl gap-1 z-50" data-sd-id="212">
+        <button id="theme-light" class="w-9 h-9 flex items-center justify-center rounded-full bg-blue-50 text-[#0066FF] transition-all" data-sd-id="213">
+            <iconify-icon icon="lucide:sun"></iconify-icon>
+        </button>
+        <button id="theme-dark" class="w-9 h-9 flex items-center justify-center rounded-full text-[#6B7280] hover:bg-gray-50 transition-all" data-sd-id="214">
+            <iconify-icon icon="lucide:moon"></iconify-icon>
+        </button>
+    </div>
+
+    <script>
+        // Simple micro-interactions
+        const navItems = document.querySelectorAll('nav a');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                navItems.forEach(i => i.classList.remove('sidebar-active', 'text-[#1A1F3A]'));
+                navItems.forEach(i => i.classList.add('text-[#4E525A]'));
+                item.classList.add('sidebar-active');
+                item.classList.remove('text-[#4E525A]');
+            });
+        });
+
+        const actionButtons = document.querySelectorAll('button');
+        actionButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.style.transform = 'scale(0.98)';
+                setTimeout(() => btn.style.transform = 'scale(1)', 100);
+            });
+        });
+    </script>
+
+</body></html>

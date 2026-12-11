@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFA Verification | ZEM Labs Internal Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --color-error: #EF4444;
+            --color-success: #10B981;
+            --font-main: 'Inter', sans-serif;
+            --golden-ratio: 1.618;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            background-color: #F9FAFB;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .bg-gradient-zem {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+        }
+
+        .text-gradient-zem {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mfa-card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(26, 31, 58, 0.04), 0 8px 10px -6px rgba(26, 31, 58, 0.04);
+        }
+
+        /* OTP Input Styling */
+        .otp-input {
+            width: 3.5rem;
+            height: 4.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            border: 1px solid #E5E7EB;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--color-navy);
+            background-color: white;
+        }
+
+        .otp-input:focus {
+            outline: none;
+            border-color: var(--color-blue);
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .otp-input.error {
+            border-color: var(--color-error);
+            color: var(--color-error);
+            background-color: #FEF2F2;
+        }
+
+        .otp-input.error:focus {
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        /* Success & Motion */
+        .btn-hover:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+        }
+
+        .btn-hover:active {
+            transform: translateY(0);
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .pulse-timer {
+            animation: pulse-soft 2s infinite ease-in-out;
+        }
+
+        /* Responsive OTP Grid */
+        @media (max-width: 480px) {
+            .otp-input {
+                width: 2.75rem;
+                height: 3.75rem;
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8" data-sd-id="1">
+        
+        <!-- Main MFA Container -->
+        <div class="w-full max-w-[480px] bg-white rounded-[32px] mfa-card-shadow overflow-hidden border border-gray-100 flex flex-col items-center p-8 sm:p-12" data-sd-id="2">
+            
+            <!-- Header Identity -->
+            <div class="mb-10 text-center" data-sd-id="3">
+                <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center shadow-lg p-3 mx-auto mb-6 border border-gray-50" data-sd-id="4">
+                    <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs Logo" class="w-full h-full object-contain" data-sd-id="5">
+                </div>
+                <h1 class="text-[#1A1F3A] text-2xl font-bold tracking-tight mb-3" data-sd-id="6">Two-Step Verification</h1>
+                <p class="text-gray-500 text-sm leading-relaxed max-w-[280px] mx-auto" data-sd-id="7">
+                    We've sent a 6-digit code to <br>
+                    <span class="text-[#1A1F3A] font-semibold" id="user-email" data-sd-id="8">s******n@zemlabs.com</span>
+                </p>
+            </div>
+
+            <!-- OTP Input Form -->
+            <form id="mfa-form" class="w-full space-y-8" data-sd-id="9">
+                <div class="flex justify-between gap-2 sm:gap-3" id="otp-container" data-sd-id="10">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-1" inputmode="numeric" autocomplete="one-time-code" autofocus="" data-sd-id="11">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-2" inputmode="numeric" data-sd-id="12">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-3" inputmode="numeric" data-sd-id="13">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-4" inputmode="numeric" data-sd-id="14">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-5" inputmode="numeric" data-sd-id="15">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-6" inputmode="numeric" data-sd-id="16">
+                </div>
+
+                <!-- Error Message (Hidden by default) -->
+                <div id="error-message" class="hidden flex items-center gap-2 justify-center text-red-500 text-sm font-medium animate-in fade-in slide-in-from-top-1" data-sd-id="17">
+                    <iconify-icon icon="lucide:alert-circle"></iconify-icon>
+                    <span data-sd-id="18">The code you entered is incorrect. Please try again.</span>
+                </div>
+
+                <!-- Primary Action -->
+                <div data-sd-id="19">
+                    <button type="submit" id="verify-btn" class="w-full flex justify-center py-4 px-4 rounded-2xl shadow-sm text-sm font-semibold text-white bg-gradient-zem btn-hover transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0066FF] active:scale-[0.98]" data-sd-id="20">
+                        Verify and Continue
+                    </button>
+                </div>
+            </form>
+
+            <!-- Resend & Footer -->
+            <div class="mt-8 text-center space-y-6" data-sd-id="21">
+                <div class="text-sm" data-sd-id="22">
+                    <span class="text-gray-500" data-sd-id="23">Didn't receive the email?</span>
+                    <div id="resend-container" class="mt-2" data-sd-id="24">
+                        <button id="resend-btn" disabled="" class="text-gray-400 font-semibold cursor-not-allowed transition-colors" data-sd-id="25">
+                            Resend code <span id="timer" class="pulse-timer" data-sd-id="26">(60s)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-gray-100 w-full flex flex-col gap-4" data-sd-id="27">
+                    <a href="#" id="backup-code-link" class="text-xs font-semibold text-[#0066FF] hover:text-[#00A8FF] flex items-center justify-center gap-2 transition-colors" data-sd-id="28">
+                        <iconify-icon icon="lucide:key"></iconify-icon>
+                        Use a backup recovery code
+                    </a>
+                    
+                    <div class="flex items-center justify-center gap-6 text-gray-400" data-sd-id="29">
+                        <div class="flex items-center gap-1.5" data-sd-id="30">
+                            <iconify-icon icon="lucide:shield-check" class="text-xs text-blue-400"></iconify-icon>
+                            <span class="text-[10px] font-bold uppercase tracking-widest" data-sd-id="31">Secure Session</span>
+                        </div>
+                        <div class="flex items-center gap-1.5" data-sd-id="32">
+                            <iconify-icon icon="lucide:mail-check" class="text-xs text-gray-400"></iconify-icon>
+                            <span class="text-[10px] font-bold uppercase tracking-widest" data-sd-id="33">Internal Auth</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay (Hidden) -->
+    <div id="success-overlay" class="fixed inset-0 bg-[#1A1F3A]/90 backdrop-blur-md z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500" data-sd-id="34">
+        <div class="text-center" data-sd-id="35">
+            <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center shadow-2xl mx-auto mb-6 transform scale-0 transition-transform duration-500 delay-200" id="success-icon" data-sd-id="36">
+                <iconify-icon icon="lucide:check" class="text-white text-5xl"></iconify-icon>
+            </div>
+            <h2 class="text-white text-2xl font-bold mb-2" data-sd-id="37">Access Granted</h2>
+            <p class="text-blue-200/60 text-sm" data-sd-id="38">Redirecting to ZEM Command Center...</p>
+        </div>
+    </div>
+
+    <script>
+        const otpInputs = document.querySelectorAll('.otp-input');
+        const form = document.getElementById('mfa-form');
+        const errorMsg = document.getElementById('error-message');
+        const timerSpan = document.getElementById('timer');
+        const resendBtn = document.getElementById('resend-btn');
+        const successOverlay = document.getElementById('success-overlay');
+        const successIcon = document.getElementById('success-icon');
+
+        // Handle OTP Input Flow
+        otpInputs.forEach((input, index) => {
+            // Focus next input
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+                
+                // Clear error state on new input
+                if (errorMsg.classList.contains('hidden') === false) {
+                    otpInputs.forEach(i => i.classList.remove('error'));
+                    errorMsg.classList.add('hidden');
+                }
+            });
+
+            // Handle backspace
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+
+            // Handle paste
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasteData = e.clipboardData.getData('text').slice(0, 6);
+                if (/^\d+$/.test(pasteData)) {
+                    pasteData.split('').forEach((char, i) => {
+                        if (otpInputs[i]) otpInputs[i].value = char;
+                    });
+                    otpInputs[Math.min(pasteData.length, otpInputs.length - 1)].focus();
+                }
+            });
+        });
+
+        // Timer Logic
+        let timeLeft = 60;
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerSpan.textContent = `(${timeLeft}s)`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerSpan.textContent = '';
+                resendBtn.disabled = false;
+                resendBtn.classList.remove('text-gray-400', 'cursor-not-allowed');
+                resendBtn.classList.add('text-[#0066FF]', 'hover:text-[#00A8FF]', 'cursor-pointer');
+            }
+        }, 1000);
+
+        // Form Submission Mockup
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = Array.from(otpInputs).map(i => i.value).join('');
+            
+            // Mock Validation: Code '123456' is success
+            if (code === '123456') {
+                showSuccess();
+            } else {
+                showError();
+            }
+        });
+
+        function showError() {
+            otpInputs.forEach(input => input.classList.add('error'));
+            errorMsg.classList.remove('hidden');
+            // Shake effect
+            const container = document.getElementById('otp-container');
+            container.classList.add('animate-bounce');
+            setTimeout(() => container.classList.remove('animate-bounce'), 500);
+        }
+
+        function showSuccess() {
+            successOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            successIcon.classList.remove('scale-0');
+            successIcon.classList.add('scale-100');
+            
+            setTimeout(() => {
+                // In production, this would redirect
+                console.log('Redirecting to dashboard...');
+                alert('MFA Successful! Navigating to Dashboard.');
+            }, 1500);
+        }
+    </script>
+
+</body></html>

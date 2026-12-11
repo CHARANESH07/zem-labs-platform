@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Client | ZEM Labs Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue-primary: #0066FF;
+            --color-blue-gradient: linear-gradient(135deg, #0066FF 0%, #00A8FF 100%);
+            --color-neutral-50: #F5F7F9;
+            --color-neutral-100: #EFF1F3;
+            --color-neutral-200: #E2E4E6;
+            --color-neutral-400: #9BA0A6;
+            --color-neutral-600: #4E525A;
+            --color-neutral-900: #0D0F14;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #FFFFFF;
+            color: var(--color-neutral-900);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Typography & Layout Patterns */
+        .text-heading-page { font-weight: 600; font-size: 23.5px; line-height: 30px; letter-spacing: -0.3px; }
+        .text-heading-brand { font-weight: 600; font-size: 16px; line-height: 22px; letter-spacing: -0.25px; }
+        .text-label-caps { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--color-neutral-400); }
+        .text-body-regular { font-weight: 400; font-size: 14px; line-height: 20px; letter-spacing: -0.1px; }
+
+        .sidebar-active {
+            background-color: white;
+            color: var(--color-navy);
+            box-shadow: 0 2px 5px rgba(13,15,20,.08);
+            border-radius: 12px;
+        }
+
+        .bg-gradient-blue { background: var(--color-blue-gradient); }
+        .shadow-raised { box-shadow: 0 2px 5px rgba(13,15,20,.08), 0 1px 1px rgba(13,15,20,.05); }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Form Control Styling */
+        .form-input {
+            height: 48px;
+            width: 100%;
+            background-color: #FFFFFF;
+            border: 1px solid var(--color-neutral-200);
+            border-radius: 10px;
+            padding: 0 16px;
+            font-size: 14px;
+            color: var(--color-neutral-900);
+            transition: all 150ms ease-in-out;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--color-blue-primary);
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.05);
+        }
+
+        .form-textarea {
+            width: 100%;
+            min-height: 120px;
+            background-color: #FFFFFF;
+            border: 1px solid var(--color-neutral-200);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--color-neutral-900);
+            transition: all 150ms ease-in-out;
+            outline: none;
+            resize: vertical;
+        }
+
+        .form-textarea:focus {
+            border-color: var(--color-blue-primary);
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.05);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-neutral-600);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .required-mark {
+            color: #EF4444;
+            font-size: 14px;
+        }
+
+        .form-section-header {
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--color-neutral-100);
+        }
+
+        /* Sticky Footer Effect */
+        .sticky-footer {
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.03);
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flex h-screen overflow-hidden" data-sd-id="1">
+        
+        <!-- Sidebar Navigation (280px) -->
+        <aside class="w-[280px] bg-[#1A1F3A] flex flex-col shrink-0 h-screen z-50 text-white/70 overflow-y-auto no-scrollbar" data-sd-id="2">
+            <div class="p-8" data-sd-id="3">
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-3 mb-10" data-sd-id="4">
+                    <div class="w-10 h-10 bg-white rounded-[12px] flex items-center justify-center p-2 shadow-lg" data-sd-id="5">
+                        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs" class="w-full h-full object-contain" data-sd-id="6">
+                    </div>
+                    <div data-sd-id="7">
+                        <h2 class="text-white font-bold text-lg tracking-tight" data-sd-id="8">ZEM Labs</h2>
+                        <p class="text-blue-400 text-[10px] uppercase font-bold tracking-[0.2em]" data-sd-id="9">Operating System</p>
+                    </div>
+                </div>
+
+                <!-- Nav Menu -->
+                <nav class="space-y-1" data-sd-id="10">
+                    <a href="#" id="nav-dashboard" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="11">
+                        <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-medium" data-sd-id="12">Dashboard</span>
+                    </a>
+                    <a href="#" id="nav-clients" class="sidebar-active flex items-center gap-3 px-4 py-3 text-[#1A1F3A] font-semibold" data-sd-id="13">
+                        <iconify-icon icon="lucide:users" class="text-xl text-blue-600"></iconify-icon>
+                        <span class="text-sm" data-sd-id="14">Clients</span>
+                    </a>
+                    <a href="#" id="nav-projects" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="15">
+                        <iconify-icon icon="lucide:briefcase" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-medium" data-sd-id="16">Projects</span>
+                    </a>
+                    <a href="#" id="nav-docs" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="17">
+                        <iconify-icon icon="lucide:file-text" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-medium" data-sd-id="18">Doc Wizard</span>
+                    </a>
+                    <a href="#" id="nav-payments" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="19">
+                        <iconify-icon icon="lucide:credit-card" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-medium" data-sd-id="20">Financials</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Profile Block -->
+            <div class="mt-auto p-8 border-t border-white/5" data-sd-id="21">
+                <div class="flex items-center gap-3" data-sd-id="22">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400 font-bold" data-sd-id="23">SZ</div>
+                    <div class="min-w-0" data-sd-id="24">
+                        <p class="text-sm font-semibold text-white truncate" data-sd-id="25">Stephen Z.</p>
+                        <p class="text-[10px] text-white/40 uppercase font-bold tracking-tight" data-sd-id="26">Business Admin</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-screen relative bg-[#F9FAFB] overflow-hidden ml-[280px]" data-sd-id="27">
+            
+            <!-- Header (Breadcrumbs + Title) -->
+            <header class="h-[67px] bg-white border-b border-neutral-200 px-10 flex items-center justify-between shrink-0 z-40" data-sd-id="28">
+                <div class="flex flex-col" data-sd-id="29">
+                    <nav class="flex items-center text-[11px] font-bold text-neutral-400 gap-2 mb-1 uppercase tracking-widest" data-sd-id="30">
+                        <span data-sd-id="31">Clients</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-[10px]"></iconify-icon>
+                        <span class="text-blue-600" data-sd-id="32">Create New Client</span>
+                    </nav>
+                    <h1 class="text-heading-page text-[#1A1F3A]" data-sd-id="33">Establish Client Identity</h1>
+                </div>
+
+                <div class="flex items-center gap-6" data-sd-id="34">
+                    <div class="flex items-center gap-3 text-neutral-400" data-sd-id="35">
+                        <iconify-icon icon="lucide:shield-check" class="text-emerald-500 text-xl"></iconify-icon>
+                        <span class="text-[12px] font-semibold" data-sd-id="36">Security Level: Enterprise</span>
+                    </div>
+                    <div class="h-6 w-px bg-neutral-200" data-sd-id="37"></div>
+                    <button id="header-close-btn" class="text-neutral-400 hover:text-red-500 transition-colors" data-sd-id="38">
+                        <iconify-icon icon="lucide:x" class="text-2xl"></iconify-icon>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Form Container -->
+            <div class="flex-1 overflow-y-auto no-scrollbar p-10 pb-[120px]" data-sd-id="39">
+                <div class="max-w-[1000px] mx-auto space-y-10" data-sd-id="40">
+                    
+                    <form id="client-create-form" class="space-y-12" data-sd-id="41">
+                        
+                        <!-- Section: Company Profile -->
+                        <section data-sd-id="42">
+                            <div class="form-section-header" data-sd-id="43">
+                                <h3 class="text-label-caps" data-sd-id="44">01 Company Information</h3>
+                            </div>
+                            <div class="grid grid-cols-2 gap-x-8 gap-y-6" data-sd-id="45">
+                                <div class="col-span-1" data-sd-id="46">
+                                    <label class="form-label" data-sd-id="47">Company Name <span class="required-mark" data-sd-id="48">*</span></label>
+                                    <input type="text" placeholder="e.g. Acme Corporation" class="form-input" required="" data-sd-id="49">
+                                </div>
+                                <div class="col-span-1" data-sd-id="50">
+                                    <label class="form-label" data-sd-id="51">Website</label>
+                                    <div class="relative" data-sd-id="52">
+                                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm" data-sd-id="53">https://</span>
+                                        <input type="text" placeholder="www.example.com" class="form-input pl-16" data-sd-id="54">
+                                    </div>
+                                </div>
+                                <div class="col-span-1" data-sd-id="55">
+                                    <label class="form-label" data-sd-id="56">Industry</label>
+                                    <select class="form-input appearance-none bg-[url('https://api.iconify.design/lucide:chevron-down.svg?color=%239BA0A6')] bg-[length:20px] bg-[right_16px_center] bg-no-repeat" data-sd-id="57">
+                                        <option value="" data-sd-id="58">Select Industry</option>
+                                        <option value="tech" data-sd-id="59">Technology</option>
+                                        <option value="finance" data-sd-id="60">Finance</option>
+                                        <option value="healthcare" data-sd-id="61">Healthcare</option>
+                                        <option value="manufacturing" data-sd-id="62">Manufacturing</option>
+                                        <option value="energy" data-sd-id="63">Energy</option>
+                                    </select>
+                                </div>
+                                <div class="col-span-1" data-sd-id="64">
+                                    <label class="form-label" data-sd-id="65">Tax Identification Number (TID/EIN) <span class="required-mark" data-sd-id="66">*</span></label>
+                                    <input type="text" placeholder="XX-XXXXXXX" class="form-input" required="" data-sd-id="67">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section: Primary Contact -->
+                        <section data-sd-id="68">
+                            <div class="form-section-header" data-sd-id="69">
+                                <h3 class="text-label-caps" data-sd-id="70">02 Primary Contact Details</h3>
+                            </div>
+                            <div class="grid grid-cols-3 gap-6" data-sd-id="71">
+                                <div class="col-span-1" data-sd-id="72">
+                                    <label class="form-label" data-sd-id="73">Full Name <span class="required-mark" data-sd-id="74">*</span></label>
+                                    <input type="text" placeholder="e.g. John Miller" class="form-input" required="" data-sd-id="75">
+                                </div>
+                                <div class="col-span-1" data-sd-id="76">
+                                    <label class="form-label" data-sd-id="77">Email Address <span class="required-mark" data-sd-id="78">*</span></label>
+                                    <input type="email" placeholder="john@company.com" class="form-input" required="" data-sd-id="79">
+                                </div>
+                                <div class="col-span-1" data-sd-id="80">
+                                    <label class="form-label" data-sd-id="81">Direct Phone <span class="required-mark" data-sd-id="82">*</span></label>
+                                    <input type="tel" placeholder="+1 (555) 000-0000" class="form-input" required="" data-sd-id="83">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section: Address Information -->
+                        <section data-sd-id="84">
+                            <div class="form-section-header flex items-center justify-between" data-sd-id="85">
+                                <h3 class="text-label-caps" data-sd-id="86">03 Address Infrastructure</h3>
+                                <label class="flex items-center gap-2 cursor-pointer group" data-sd-id="87">
+                                    <input type="checkbox" id="same-as-billing" class="w-4 h-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500" data-sd-id="88">
+                                    <span class="text-[12px] font-semibold text-neutral-600 group-hover:text-blue-600 transition-colors" data-sd-id="89">Shipping same as Billing</span>
+                                </label>
+                            </div>
+                            <div class="grid grid-cols-2 gap-12" data-sd-id="90">
+                                <!-- Billing Address -->
+                                <div class="space-y-4" data-sd-id="91">
+                                    <h4 class="text-[13px] font-bold text-[#1A1F3A] mb-2 flex items-center gap-2" data-sd-id="92">
+                                        <iconify-icon icon="lucide:receipt" class="text-blue-600"></iconify-icon>
+                                        Billing Address
+                                    </h4>
+                                    <div data-sd-id="93">
+                                        <label class="form-label" data-sd-id="94">Street Address</label>
+                                        <input type="text" placeholder="123 Business Way" class="form-input mb-3" data-sd-id="95">
+                                        <input type="text" placeholder="Suite / Floor / Unit" class="form-input" data-sd-id="96">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4" data-sd-id="97">
+                                        <input type="text" placeholder="City" class="form-input" data-sd-id="98">
+                                        <input type="text" placeholder="State / Province" class="form-input" data-sd-id="99">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4" data-sd-id="100">
+                                        <input type="text" placeholder="Postal Code" class="form-input" data-sd-id="101">
+                                        <select class="form-input appearance-none bg-[url('https://api.iconify.design/lucide:chevron-down.svg?color=%239BA0A6')] bg-[length:20px] bg-[right_16px_center] bg-no-repeat" data-sd-id="102">
+                                            <option value="us" data-sd-id="103">United States</option>
+                                            <option value="ca" data-sd-id="104">Canada</option>
+                                            <option value="uk" data-sd-id="105">United Kingdom</option>
+                                            <option value="in" data-sd-id="106">India</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Shipping Address -->
+                                <div id="shipping-container" class="space-y-4 transition-opacity duration-300" data-sd-id="107">
+                                    <h4 class="text-[13px] font-bold text-[#1A1F3A] mb-2 flex items-center gap-2" data-sd-id="108">
+                                        <iconify-icon icon="lucide:truck" class="text-blue-600"></iconify-icon>
+                                        Shipping Address
+                                    </h4>
+                                    <div data-sd-id="109">
+                                        <label class="form-label" data-sd-id="110">Street Address</label>
+                                        <input type="text" placeholder="123 Warehouse Rd" class="form-input mb-3" data-sd-id="111">
+                                        <input type="text" placeholder="Gate / Dock / Building" class="form-input" data-sd-id="112">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4" data-sd-id="113">
+                                        <input type="text" placeholder="City" class="form-input" data-sd-id="114">
+                                        <input type="text" placeholder="State / Province" class="form-input" data-sd-id="115">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4" data-sd-id="116">
+                                        <input type="text" placeholder="Postal Code" class="form-input" data-sd-id="117">
+                                        <select class="form-input appearance-none bg-[url('https://api.iconify.design/lucide:chevron-down.svg?color=%239BA0A6')] bg-[length:20px] bg-[right_16px_center] bg-no-repeat" data-sd-id="118">
+                                            <option value="us" data-sd-id="119">United States</option>
+                                            <option value="ca" data-sd-id="120">Canada</option>
+                                            <option value="uk" data-sd-id="121">United Kingdom</option>
+                                            <option value="in" data-sd-id="122">India</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section: Financial & Additional -->
+                        <section data-sd-id="123">
+                            <div class="form-section-header" data-sd-id="124">
+                                <h3 class="text-label-caps" data-sd-id="125">04 Payment &amp; Operational Terms</h3>
+                            </div>
+                            <div class="grid grid-cols-2 gap-8" data-sd-id="126">
+                                <div class="col-span-1" data-sd-id="127">
+                                    <label class="form-label" data-sd-id="128">Preferred Payment Terms</label>
+                                    <select class="form-input appearance-none bg-[url('https://api.iconify.design/lucide:chevron-down.svg?color=%239BA0A6')] bg-[length:20px] bg-[right_16px_center] bg-no-repeat" data-sd-id="129">
+                                        <option value="net30" data-sd-id="130">Net 30 Days</option>
+                                        <option value="net60" data-sd-id="131">Net 60 Days</option>
+                                        <option value="net90" data-sd-id="132">Net 90 Days</option>
+                                        <option value="due_receipt" data-sd-id="133">Due on Receipt</option>
+                                        <option value="custom" data-sd-id="134">Custom Arrangement</option>
+                                    </select>
+                                </div>
+                                <div class="col-span-2" data-sd-id="135">
+                                    <label class="form-label" data-sd-id="136">Operational Notes</label>
+                                    <textarea placeholder="Include any specific project requirements, billing preferences, or background context..." class="form-textarea" data-sd-id="137"></textarea>
+                                </div>
+                            </div>
+                        </section>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Sticky Footer Actions (100px) -->
+            <footer class="h-[100px] border-t border-neutral-200 px-10 bg-white sticky bottom-0 z-50 flex items-center justify-between shrink-0 sticky-footer" data-sd-id="138">
+                <div class="flex items-center gap-4" data-sd-id="139">
+                    <div class="flex items-center gap-2 text-[12px] font-semibold text-neutral-400 italic" data-sd-id="140">
+                        <iconify-icon icon="lucide:info" class="text-blue-600"></iconify-icon>
+                        Fields marked with <span class="text-red-500 font-bold" data-sd-id="141">*</span> are required for system compliance
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4" data-sd-id="142">
+                    <button type="button" id="btn-cancel" class="h-12 px-8 border border-neutral-200 rounded-[12px] text-sm font-bold text-neutral-600 hover:bg-neutral-50 transition-all flex items-center gap-2" data-sd-id="143">
+                        Cancel
+                    </button>
+                    <button type="submit" form="client-create-form" id="btn-save" class="h-12 px-12 bg-gradient-to-r from-[#0066FF] to-[#00A8FF] text-white rounded-[12px] text-sm font-bold shadow-lg shadow-blue-500/20 hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-2" data-sd-id="144">
+                        Save Client Profile
+                        <iconify-icon icon="lucide:check-circle-2"></iconify-icon>
+                    </button>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // Toggle Shipping Address Visibility
+        const sameAsBillingCheckbox = document.getElementById('same-as-billing');
+        const shippingContainer = document.getElementById('shipping-container');
+
+        sameAsBillingCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                shippingContainer.style.opacity = '0.4';
+                shippingContainer.style.pointerEvents = 'none';
+                // Logic to copy billing to shipping would go here in a real app
+            } else {
+                shippingContainer.style.opacity = '1';
+                shippingContainer.style.pointerEvents = 'auto';
+            }
+        });
+
+        // Demo Save Action
+        const form = document.getElementById('client-create-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const saveBtn = document.getElementById('btn-save');
+            saveBtn.innerHTML = `
+                <iconify-icon icon="lucide:loader-2" class="animate-spin text-xl"></iconify-icon>
+                Processing...
+            `;
+            setTimeout(() => {
+                alert('Client profile established successfully. Redirecting to registry...');
+                saveBtn.innerHTML = `Save Client Profile <iconify-icon icon="lucide:check-circle-2"></iconify-icon>`;
+            }, 1500);
+        });
+
+        // Hover animations for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.97)');
+            btn.addEventListener('mouseup', () => btn.style.transform = '');
+            btn.addEventListener('mouseleave', () => btn.style.transform = '');
+        });
+    </script>
+
+</body></html>

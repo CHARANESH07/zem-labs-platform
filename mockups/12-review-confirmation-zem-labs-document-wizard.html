@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review &amp; Confirmation | ZEM Labs Document Wizard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --color-neutral-50: #F5F7F9;
+            --color-neutral-100: #EFF1F3;
+            --color-neutral-200: #E2E4E6;
+            --color-text-primary: #1F2937;
+            --color-text-secondary: #6B7280;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: #FFFFFF;
+            color: var(--color-text-primary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .zem-gradient {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+        }
+
+        .sidebar-active {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(13,15,20,.08);
+            color: var(--color-navy);
+            border-radius: 10px;
+        }
+
+        .review-section {
+            border: 1px solid var(--color-neutral-100);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .review-section:hover {
+            border-color: var(--color-neutral-200);
+            box-shadow: 0 4px 12px rgba(26, 31, 58, 0.03);
+        }
+
+        .edit-link {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-blue);
+            display: flex;
+            items-center: center;
+            gap: 4px;
+        }
+
+        .edit-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 1.618 Golden Ratio Split Simulation for Review Layout */
+        .grid-golden {
+            display: grid;
+            grid-template-columns: 1.618fr 1fr;
+            gap: 2rem;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+
+    <!-- Global App Sidebar (280px) -->
+    <aside class="w-[280px] bg-[#1A1F3A] flex flex-col fixed h-screen z-50 text-white/70 overflow-y-auto no-scrollbar" data-sd-id="1">
+        <div class="p-8" data-sd-id="2">
+            <div class="flex items-center gap-3 mb-10" data-sd-id="3">
+                <div class="w-10 h-10 bg-white rounded-[12px] flex items-center justify-center p-2 shadow-lg" data-sd-id="4">
+                    <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs" class="w-full h-full object-contain" data-sd-id="5">
+                </div>
+                <div data-sd-id="6">
+                    <h2 class="text-white font-bold text-lg tracking-tight" data-sd-id="7">ZEM Labs</h2>
+                    <p class="text-blue-400 text-[10px] uppercase font-bold tracking-[0.2em]" data-sd-id="8">Operating System</p>
+                </div>
+            </div>
+
+            <nav class="space-y-1" data-sd-id="9">
+                <a href="#" id="nav-dashboard-link" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="10">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="11">Dashboard</span>
+                </a>
+                <a href="#" id="nav-clients-link" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="12">
+                    <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="13">Clients</span>
+                </a>
+                <a href="#" id="nav-projects-link" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="14">
+                    <iconify-icon icon="lucide:briefcase" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="15">Projects</span>
+                </a>
+                <a href="#" id="nav-wizard-link" class="sidebar-active flex items-center gap-3 px-4 py-3 text-[#1A1F3A] font-semibold" data-sd-id="16">
+                    <iconify-icon icon="lucide:file-plus-2" class="text-xl text-[#0066FF]"></iconify-icon>
+                    <span class="text-sm" data-sd-id="17">Doc Wizard</span>
+                </a>
+                <a href="#" id="nav-docs-link" class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="18">
+                    <iconify-icon icon="lucide:file-text" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="19">Library</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="mt-auto p-8 border-t border-white/5" data-sd-id="20">
+            <div class="flex items-center gap-3" data-sd-id="21">
+                <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center font-bold text-blue-400" data-sd-id="22">SZ</div>
+                <div class="flex-1" data-sd-id="23">
+                    <p class="text-white text-xs font-semibold" data-sd-id="24">Stephen Z.</p>
+                    <p class="text-white/40 text-[10px] uppercase tracking-tighter" data-sd-id="25">Business Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wizard Workspace (1160px) -->
+    <main class="ml-[280px] flex-1 flex flex-col h-screen relative bg-white" data-sd-id="26">
+        
+        <!-- Header (67px) -->
+        <header class="h-[67px] border-b border-neutral-100 px-10 flex items-center justify-between shrink-0 bg-white z-40" data-sd-id="27">
+            <div class="flex items-center gap-6" data-sd-id="28">
+                <h1 class="text-xl font-bold text-[#1A1F3A] tracking-tight" data-sd-id="29">Review &amp; Confirmation</h1>
+                <div class="h-4 w-px bg-neutral-200" data-sd-id="30"></div>
+                <div class="flex items-center gap-2 text-[12px] font-bold text-[#9BA0A6] uppercase tracking-widest" data-sd-id="31">
+                    <span data-sd-id="32">Step 4 of 5</span>
+                    <iconify-icon icon="lucide:check-circle-2" class="text-emerald-500"></iconify-icon>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6" data-sd-id="33">
+                <div class="w-48 h-2 bg-neutral-100 rounded-full overflow-hidden" data-sd-id="34">
+                    <div class="h-full zem-gradient w-4/5" data-sd-id="35"></div>
+                </div>
+                <div class="flex items-center gap-4 border-l border-neutral-100 pl-6" data-sd-id="36">
+                    <button id="header-help-btn" class="text-neutral-400 hover:text-[#1A1F3A] transition-colors" data-sd-id="37"><iconify-icon icon="lucide:help-circle" class="text-xl"></iconify-icon></button>
+                    <button id="header-close-btn" class="text-neutral-400 hover:text-red-500 transition-colors" data-sd-id="38"><iconify-icon icon="lucide:x" class="text-xl"></iconify-icon></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Review Area -->
+        <div class="flex-1 overflow-y-auto px-10 py-8 no-scrollbar pb-[140px]" data-sd-id="39">
+            <div class="max-w-6xl mx-auto" data-sd-id="40">
+                <header class="mb-10" data-sd-id="41">
+                    <h2 class="text-3xl font-bold text-[#1A1F3A] tracking-tight mb-2" data-sd-id="42">Final Review</h2>
+                    <p class="text-sm text-[#6B7280]" data-sd-id="43">Please verify all data before generating the legal document. This action will be logged in the audit trail.</p>
+                </header>
+
+                <div class="grid-golden" data-sd-id="44">
+                    <!-- Column 1: Core Details -->
+                    <div class="space-y-6" data-sd-id="45">
+                        
+                        <!-- Client & Contact Summary -->
+                        <section class="review-section p-6 bg-white" data-sd-id="46">
+                            <div class="flex items-center justify-between mb-6" data-sd-id="47">
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-sd-id="48">01 Client Identity</h3>
+                                <a href="#" id="edit-client-btn" class="edit-link" data-sd-id="49"><iconify-icon icon="lucide:edit-3"></iconify-icon> Change</a>
+                            </div>
+                            <div class="flex items-start gap-5" data-sd-id="50">
+                                <div class="w-16 h-16 bg-[#F9FAFB] rounded-2xl flex items-center justify-center border border-neutral-100" data-sd-id="51">
+                                    <iconify-icon icon="lucide:building-2" class="text-3xl text-blue-600"></iconify-icon>
+                                </div>
+                                <div class="flex-1" data-sd-id="52">
+                                    <h4 class="text-lg font-bold text-[#1A1F3A] mb-1" data-sd-id="53">Apex Systems Inc.</h4>
+                                    <p class="text-sm text-[#6B7280] mb-4" data-sd-id="54">650 California St, San Francisco, CA 94108</p>
+                                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-neutral-50" data-sd-id="55">
+                                        <div data-sd-id="56">
+                                            <p class="text-[10px] font-bold text-gray-400 uppercase mb-1" data-sd-id="57">Primary Contact</p>
+                                            <p class="text-sm font-semibold" data-sd-id="58">Jacob Mueller</p>
+                                        </div>
+                                        <div data-sd-id="59">
+                                            <p class="text-[10px] font-bold text-gray-400 uppercase mb-1" data-sd-id="60">Email Address</p>
+                                            <p class="text-sm font-semibold" data-sd-id="61">j.mueller@apexsystems.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Project Scope Summary -->
+                        <section class="review-section p-6 bg-white" data-sd-id="62">
+                            <div class="flex items-center justify-between mb-6" data-sd-id="63">
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-sd-id="64">02 Project Scope</h3>
+                                <a href="#" id="edit-projects-btn" class="edit-link" data-sd-id="65"><iconify-icon icon="lucide:edit-3"></iconify-icon> Change</a>
+                            </div>
+                            <div class="space-y-4" data-sd-id="66">
+                                <div class="p-4 bg-[#F9FAFB] rounded-xl flex items-center justify-between border border-transparent hover:border-blue-100 transition-all" data-sd-id="67">
+                                    <div class="flex items-center gap-4" data-sd-id="68">
+                                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm" data-sd-id="69">
+                                            <iconify-icon icon="lucide:code-2" class="text-xl text-blue-600"></iconify-icon>
+                                        </div>
+                                        <div data-sd-id="70">
+                                            <p class="text-sm font-bold" data-sd-id="71">Custom SaaS Engine Core</p>
+                                            <p class="text-[11px] text-[#6B7280]" data-sd-id="72">Backend Architecture &amp; RBAC Module</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-emerald-50 text-emerald-600 text-[10px] font-bold rounded uppercase" data-sd-id="73">In Progress</span>
+                                </div>
+                                <div class="p-4 bg-[#F9FAFB] rounded-xl flex items-center justify-between border border-transparent hover:border-blue-100 transition-all" data-sd-id="74">
+                                    <div class="flex items-center gap-4" data-sd-id="75">
+                                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm" data-sd-id="76">
+                                            <iconify-icon icon="lucide:layers" class="text-xl text-indigo-600"></iconify-icon>
+                                        </div>
+                                        <div data-sd-id="77">
+                                            <p class="text-sm font-bold" data-sd-id="78">3D Ecosystem Visualization</p>
+                                            <p class="text-[11px] text-[#6B7280]" data-sd-id="79">Node-based Interaction Framework</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-blue-50 text-blue-600 text-[10px] font-bold rounded uppercase" data-sd-id="80">Scoping</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Service Line Items Detail -->
+                        <section class="review-section p-6 bg-white" data-sd-id="81">
+                            <div class="flex items-center justify-between mb-6" data-sd-id="82">
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-sd-id="83">03 Service Line Items</h3>
+                                <a href="#" id="edit-services-btn" class="edit-link" data-sd-id="84"><iconify-icon icon="lucide:edit-3"></iconify-icon> Change</a>
+                            </div>
+                            <div class="overflow-x-auto" data-sd-id="85">
+                                <table class="w-full text-left" data-sd-id="86">
+                                    <thead data-sd-id="87">
+                                        <tr class="text-[10px] font-bold text-gray-400 uppercase border-b border-neutral-100" data-sd-id="88">
+                                            <th class="pb-3" data-sd-id="89">Service Name</th>
+                                            <th class="pb-3 text-center" data-sd-id="90">Qty</th>
+                                            <th class="pb-3 text-right" data-sd-id="91">Rate</th>
+                                            <th class="pb-3 text-right" data-sd-id="92">Tax</th>
+                                            <th class="pb-3 text-right" data-sd-id="93">Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-neutral-50 tabular-nums" data-sd-id="94">
+                                        <tr data-sd-id="95">
+                                            <td class="py-4 text-[13px] font-semibold" data-sd-id="96">SaaS Engine Core Dev</td>
+                                            <td class="py-4 text-[13px] text-center" data-sd-id="97">1</td>
+                                            <td class="py-4 text-[13px] text-right" data-sd-id="98">$12,500</td>
+                                            <td class="py-4 text-[13px] text-right" data-sd-id="99">18%</td>
+                                            <td class="py-4 text-[13px] font-bold text-right" data-sd-id="100">$14,750.00</td>
+                                        </tr>
+                                        <tr data-sd-id="101">
+                                            <td class="py-4 text-[13px] font-semibold" data-sd-id="102">Visualization Module Layer</td>
+                                            <td class="py-4 text-[13px] text-center" data-sd-id="103">1</td>
+                                            <td class="py-4 text-[13px] text-right" data-sd-id="104">$4,500</td>
+                                            <td class="py-4 text-[13px] text-right" data-sd-id="105">18%</td>
+                                            <td class="py-4 text-[13px] font-bold text-right" data-sd-id="106">$5,310.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Column 2: Terms, Config & Acceptance -->
+                    <div class="space-y-6" data-sd-id="107">
+                        
+                        <!-- Financial Structure & Payment Terms -->
+                        <section class="review-section p-6 bg-[#1A1F3A] text-white shadow-xl relative overflow-hidden" data-sd-id="108">
+                             <!-- Abstract Decorative Shapes -->
+                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl" data-sd-id="109"></div>
+                            
+                            <div class="flex items-center justify-between mb-6 relative z-10" data-sd-id="110">
+                                <h3 class="text-[10px] font-bold text-white/40 uppercase tracking-widest" data-sd-id="111">04 Financial Terms</h3>
+                                <a href="#" id="edit-terms-btn" class="edit-link !text-blue-400" data-sd-id="112"><iconify-icon icon="lucide:edit-3"></iconify-icon> Change</a>
+                            </div>
+                            
+                            <div class="space-y-6 relative z-10" data-sd-id="113">
+                                <div data-sd-id="114">
+                                    <p class="text-[10px] font-bold text-white/40 uppercase mb-2" data-sd-id="115">Payment Milestones</p>
+                                    <div class="space-y-3" data-sd-id="116">
+                                        <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl border border-white/5" data-sd-id="117">
+                                            <div class="flex items-center gap-3" data-sd-id="118">
+                                                <iconify-icon icon="lucide:calendar-clock" class="text-blue-400"></iconify-icon>
+                                                <div data-sd-id="119">
+                                                    <p class="text-[12px] font-bold" data-sd-id="120">Advance (50%)</p>
+                                                    <p class="text-[10px] text-white/40" data-sd-id="121">On execution</p>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm font-bold tabular-nums" data-sd-id="122">$10,030.00</p>
+                                        </div>
+                                        <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl border border-white/5" data-sd-id="123">
+                                            <div class="flex items-center gap-3" data-sd-id="124">
+                                                <iconify-icon icon="lucide:calendar-check" class="text-blue-400"></iconify-icon>
+                                                <div data-sd-id="125">
+                                                    <p class="text-[12px] font-bold" data-sd-id="126">Final (50%)</p>
+                                                    <p class="text-[10px] text-white/40" data-sd-id="127">On deployment</p>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm font-bold tabular-nums" data-sd-id="128">$10,030.00</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-6 border-t border-white/10 flex items-center justify-between" data-sd-id="129">
+                                    <div data-sd-id="130">
+                                        <p class="text-[10px] font-bold text-white/40 uppercase mb-1" data-sd-id="131">Currency</p>
+                                        <p class="text-sm font-bold" data-sd-id="132">USD - United States Dollar</p>
+                                    </div>
+                                    <div class="text-right" data-sd-id="133">
+                                        <p class="text-[10px] font-bold text-white/40 uppercase mb-1" data-sd-id="134">Tax Engine</p>
+                                        <p class="text-sm font-bold text-emerald-400 flex items-center gap-1" data-sd-id="135"><iconify-icon icon="lucide:check-circle"></iconify-icon> Verified</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Template Selection & Options -->
+                        <section class="review-section p-6 bg-white" data-sd-id="136">
+                            <div class="flex items-center justify-between mb-6" data-sd-id="137">
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-sd-id="138">05 Document Template</h3>
+                                <a href="#" id="edit-template-btn" class="edit-link" data-sd-id="139"><iconify-icon icon="lucide:edit-3"></iconify-icon> Change</a>
+                            </div>
+                            <div class="p-4 bg-neutral-50 rounded-xl flex items-center gap-4 mb-6" data-sd-id="140">
+                                <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center border border-neutral-100 shadow-sm" data-sd-id="141">
+                                    <iconify-icon icon="lucide:file-signature" class="text-2xl text-blue-600"></iconify-icon>
+                                </div>
+                                <div class="flex-1" data-sd-id="142">
+                                    <p class="text-sm font-bold" data-sd-id="143">Master Service Agreement (MSA)</p>
+                                    <p class="text-[11px] text-[#6B7280]" data-sd-id="144">v4.2 - Enterprise Standard</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4" data-sd-id="145">
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-neutral-100 cursor-pointer hover:bg-neutral-50 transition-all" data-sd-id="146">
+                                    <input type="checkbox" checked="" class="w-5 h-5 rounded text-[#0066FF] border-neutral-200" data-sd-id="147">
+                                    <div class="flex-1" data-sd-id="148">
+                                        <p class="text-[13px] font-bold" data-sd-id="149">Include Project Timeline Annex</p>
+                                        <p class="text-[10px] text-[#6B7280]" data-sd-id="150">Visual GANTT roadmap as Annex A</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-neutral-100 cursor-pointer hover:bg-neutral-50 transition-all" data-sd-id="151">
+                                    <input type="checkbox" class="w-5 h-5 rounded text-[#0066FF] border-neutral-200" data-sd-id="152">
+                                    <div class="flex-1" data-sd-id="153">
+                                        <p class="text-[13px] font-bold" data-sd-id="154">Enable E-Signature Integration</p>
+                                        <p class="text-[10px] text-[#6B7280]" data-sd-id="155">DocuSign / HelloSign flow trigger</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Acceptance & Confirmation -->
+                        <div class="p-6 bg-blue-50 border border-blue-100 rounded-3xl" data-sd-id="156">
+                            <h4 class="text-sm font-bold text-blue-900 mb-4 flex items-center gap-2" data-sd-id="157">
+                                <iconify-icon icon="lucide:shield-check"></iconify-icon>
+                                Acceptance
+                            </h4>
+                            <div class="space-y-4" data-sd-id="158">
+                                <label class="flex items-start gap-3 cursor-pointer group" data-sd-id="159">
+                                    <input type="checkbox" id="accept-terms" class="mt-1 w-5 h-5 rounded text-[#0066FF] border-blue-200" data-sd-id="160">
+                                    <p class="text-[12px] text-blue-800 leading-relaxed font-medium" data-sd-id="161">
+                                        I confirm that the service line items and pricing match the agreed <a href="#" class="text-blue-600 underline font-bold" data-sd-id="162">Commercial Framework</a> and internal compliance policies.
+                                    </p>
+                                </label>
+                                <div class="bg-blue-100/50 p-3 rounded-xl flex items-center gap-3" data-sd-id="163">
+                                    <iconify-icon icon="lucide:info" class="text-blue-600"></iconify-icon>
+                                    <p class="text-[10px] text-blue-800 font-bold uppercase tracking-widest italic" data-sd-id="164">Action will be recorded as: Stephen Z. (AD-901)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Summary Bar (100px) -->
+        <footer class="h-[100px] border-t border-neutral-100 px-10 bg-white flex items-center justify-between sticky bottom-0 z-50" data-sd-id="165">
+            
+            <!-- Financial Summary Strip -->
+            <div class="flex items-center gap-12 tabular-nums" data-sd-id="166">
+                <div class="flex flex-col" data-sd-id="167">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1" data-sd-id="168">Subtotal</span>
+                    <span class="text-lg font-bold text-[#1A1F3A]" data-sd-id="169">$17,000.00</span>
+                </div>
+                <div class="flex flex-col" data-sd-id="170">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1" data-sd-id="171">Total Tax (18%)</span>
+                    <span class="text-lg font-bold text-amber-600" data-sd-id="172">+$3,060.00</span>
+                </div>
+                <div class="h-10 w-px bg-neutral-100 my-auto" data-sd-id="173"></div>
+                <div class="flex flex-col" data-sd-id="174">
+                    <span class="text-[11px] font-bold text-blue-600 uppercase tracking-widest mb-1" data-sd-id="175">Contract Total</span>
+                    <span class="text-2xl font-bold text-[#1A1F3A] tracking-tighter" data-sd-id="176">$20,060.00</span>
+                </div>
+            </div>
+
+            <!-- Workflow Controls -->
+            <div class="flex items-center gap-4" data-sd-id="177">
+                <button id="save-draft-btn" class="h-12 px-6 rounded-xl text-sm font-semibold text-gray-500 hover:text-[#1A1F3A] transition-colors" data-sd-id="178">
+                    Save as Draft
+                </button>
+                <button id="back-btn" class="h-12 px-6 border border-neutral-200 rounded-xl text-sm font-bold text-gray-600 hover:bg-neutral-50 transition-all flex items-center gap-2" data-sd-id="179">
+                    <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                    Pricing
+                </button>
+                <button id="generate-btn" disabled="" class="h-12 px-10 rounded-xl text-white font-bold text-sm bg-neutral-200 cursor-not-allowed transition-all flex items-center gap-2" data-sd-id="180">
+                    Generate Document
+                    <iconify-icon icon="lucide:file-terminal"></iconify-icon>
+                </button>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Simple Interaction logic for demo
+        const acceptCheckbox = document.getElementById('accept-terms');
+        const generateBtn = document.getElementById('generate-btn');
+
+        acceptCheckbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('bg-neutral-200', 'cursor-not-allowed');
+                generateBtn.classList.add('zem-gradient', 'shadow-xl', 'shadow-blue-500/20', 'hover:scale-[1.02]', 'active:scale-[0.98]');
+            } else {
+                generateBtn.disabled = true;
+                generateBtn.classList.add('bg-neutral-200', 'cursor-not-allowed');
+                generateBtn.classList.remove('zem-gradient', 'shadow-xl', 'shadow-blue-500/20', 'hover:scale-[1.02]', 'active:scale-[0.98]');
+            }
+        });
+
+        generateBtn.addEventListener('click', () => {
+            if (!generateBtn.disabled) {
+                generateBtn.innerHTML = `
+                    <iconify-icon icon="lucide:loader-2" class="animate-spin text-xl"></iconify-icon>
+                    Processing...
+                `;
+                setTimeout(() => {
+                    alert('Document generation job submitted to ZEM Labs Engine. Redirecting to status page...');
+                }, 1500);
+            }
+        });
+    </script>
+
+</body></html>

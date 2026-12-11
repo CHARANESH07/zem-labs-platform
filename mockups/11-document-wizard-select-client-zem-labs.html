@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Wizard - Select Client | ZEM Labs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --color-success: #10B981;
+            --color-text-primary: #1F2937;
+            --color-text-secondary: #6B7280;
+            --font-main: 'Inter', sans-serif;
+            /* Golden Ratio Proportions */
+            --modal-width: 61.8vw;
+            --modal-max-width: 880px;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            background-color: #f1f5f9; /* Simulated dashboard background */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .zem-gradient {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+        }
+
+        .modal-overlay {
+            background: rgba(26, 31, 58, 0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        .wizard-modal {
+            width: var(--modal-width);
+            max-width: var(--modal-max-width);
+            animation: modalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .client-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .client-card:hover {
+            border-color: var(--color-blue);
+            background-color: #F0F7FF;
+        }
+
+        .client-card.selected {
+            border-color: var(--color-blue);
+            background-color: #F0F7FF;
+            box-shadow: 0 0 0 2px var(--color-blue);
+        }
+
+        .btn-primary:disabled {
+            background: #D1D5DB;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-primary:not(:disabled):hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+        }
+
+        .stepper-dot.active {
+            background-color: var(--color-blue);
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Main Overlay -->
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-6 modal-overlay" data-sd-id="1">
+        
+        <!-- Wizard Modal -->
+        <div class="bg-white wizard-modal rounded-[32px] shadow-2xl flex flex-col overflow-hidden max-h-[90vh]" data-sd-id="2">
+            
+            <!-- Modal Header -->
+            <header class="shrink-0 p-8 border-b border-gray-100 flex items-center justify-between" data-sd-id="3">
+                <div data-sd-id="4">
+                    <div class="flex items-center gap-3 mb-1" data-sd-id="5">
+                        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs" class="w-6 h-6 object-contain" data-sd-id="6">
+                        <h1 class="text-xl font-bold text-[#1A1F3A] tracking-tight" data-sd-id="7">Document Generation Wizard</h1>
+                    </div>
+                    <p class="text-sm text-gray-400 font-medium" data-sd-id="8">Step 1 of 7: <span class="text-[#1A1F3A]" data-sd-id="9">Select Client</span></p>
+                </div>
+                
+                <!-- Step Visual Indicator -->
+                <div class="flex gap-2" data-sd-id="10">
+                    <div class="w-8 h-1.5 rounded-full stepper-dot active" data-sd-id="11"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-gray-200" data-sd-id="12"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-gray-200" data-sd-id="13"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-gray-200" data-sd-id="14"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-gray-200" data-sd-id="15"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-gray-200" data-sd-id="16"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-gray-200" data-sd-id="17"></div>
+                </div>
+            </header>
+
+            <!-- Modal Content -->
+            <div class="flex-1 p-8 overflow-y-auto no-scrollbar" data-sd-id="18">
+                
+                <!-- Search Section -->
+                <div class="mb-8" data-sd-id="19">
+                    <div class="relative group" data-sd-id="20">
+                        <iconify-icon icon="lucide:search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#0066FF] transition-colors text-xl"></iconify-icon>
+                        <input type="text" id="client-search" placeholder="Search clients by name or contact..." class="w-full h-14 pl-12 pr-4 bg-gray-50 border border-transparent rounded-2xl text-[15px] focus:bg-white focus:border-blue-500/30 focus:ring-4 focus:ring-blue-500/5 outline-none transition-all" data-sd-id="21">
+                    </div>
+                </div>
+
+                <!-- Client List -->
+                <div class="space-y-3" id="client-list" data-sd-id="22">
+                    <!-- Client Item 1 -->
+                    <div class="client-card flex items-center justify-between p-5 border border-gray-100 rounded-2xl cursor-pointer selected" onclick="selectClient(this)" data-sd-id="23">
+                        <div class="flex items-center gap-4" data-sd-id="24">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066FF] font-bold text-lg" data-sd-id="25">AS</div>
+                            <div data-sd-id="26">
+                                <h3 class="text-base font-bold text-[#1A1F3A]" data-sd-id="27">Apex Systems</h3>
+                                <p class="text-xs text-gray-400 mt-0.5 font-medium" data-sd-id="28">Contact: <span class="text-gray-600" data-sd-id="29">Jacob Mueller</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8" data-sd-id="30">
+                            <div class="text-right" data-sd-id="31">
+                                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-widest" data-sd-id="32">Active</span>
+                                <p class="text-[11px] text-gray-400 mt-1.5" data-sd-id="33">Last Interaction: Dec 08, 2025</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full zem-gradient flex items-center justify-center text-white shadow-lg" data-sd-id="34">
+                                <iconify-icon icon="lucide:check" class="text-sm"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Client Item 2 -->
+                    <div class="client-card flex items-center justify-between p-5 border border-gray-100 rounded-2xl cursor-pointer" onclick="selectClient(this)" data-sd-id="35">
+                        <div class="flex items-center gap-4" data-sd-id="36">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold text-lg" data-sd-id="37">NV</div>
+                            <div data-sd-id="38">
+                                <h3 class="text-base font-bold text-[#1A1F3A]" data-sd-id="39">NexGen Ventures</h3>
+                                <p class="text-xs text-gray-400 mt-0.5 font-medium" data-sd-id="40">Contact: <span class="text-gray-600" data-sd-id="41">Sarah Miller</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8" data-sd-id="42">
+                            <div class="text-right" data-sd-id="43">
+                                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-widest" data-sd-id="44">Active</span>
+                                <p class="text-[11px] text-gray-400 mt-1.5" data-sd-id="45">Last Interaction: Dec 07, 2025</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 border-gray-100" data-sd-id="46"></div>
+                        </div>
+                    </div>
+
+                    <!-- Client Item 3 -->
+                    <div class="client-card flex items-center justify-between p-5 border border-gray-100 rounded-2xl cursor-pointer" onclick="selectClient(this)" data-sd-id="47">
+                        <div class="flex items-center gap-4" data-sd-id="48">
+                            <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 font-bold text-lg" data-sd-id="49">NS</div>
+                            <div data-sd-id="50">
+                                <h3 class="text-base font-bold text-[#1A1F3A]" data-sd-id="51">Nordic Soft AB</h3>
+                                <p class="text-xs text-gray-400 mt-0.5 font-medium" data-sd-id="52">Contact: <span class="text-gray-600" data-sd-id="53">Emma Johnson</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8" data-sd-id="54">
+                            <div class="text-right" data-sd-id="55">
+                                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-widest" data-sd-id="56">Active</span>
+                                <p class="text-[11px] text-gray-400 mt-1.5" data-sd-id="57">Last Interaction: Dec 06, 2025</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 border-gray-100" data-sd-id="58"></div>
+                        </div>
+                    </div>
+
+                    <!-- Client Item 4 -->
+                    <div class="client-card flex items-center justify-between p-5 border border-gray-100 rounded-2xl cursor-pointer opacity-80" onclick="selectClient(this)" data-sd-id="59">
+                        <div class="flex items-center gap-4" data-sd-id="60">
+                            <div class="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center text-slate-500 font-bold text-lg" data-sd-id="61">SM</div>
+                            <div data-sd-id="62">
+                                <h3 class="text-base font-bold text-[#1A1F3A]" data-sd-id="63">Swift Media</h3>
+                                <p class="text-xs text-gray-400 mt-0.5 font-medium" data-sd-id="64">Contact: <span class="text-gray-600" data-sd-id="65">James Wilson</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8" data-sd-id="66">
+                            <div class="text-right" data-sd-id="67">
+                                <span class="text-[10px] font-bold text-gray-400 bg-gray-100 px-2.5 py-1 rounded-md uppercase tracking-widest" data-sd-id="68">Inactive</span>
+                                <p class="text-[11px] text-gray-400 mt-1.5" data-sd-id="69">Last Interaction: Dec 01, 2025</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 border-gray-100" data-sd-id="70"></div>
+                        </div>
+                    </div>
+
+                    <!-- Client Item 5 -->
+                    <div class="client-card flex items-center justify-between p-5 border border-gray-100 rounded-2xl cursor-pointer" onclick="selectClient(this)" data-sd-id="71">
+                        <div class="flex items-center gap-4" data-sd-id="72">
+                            <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 font-bold text-lg" data-sd-id="73">DS</div>
+                            <div data-sd-id="74">
+                                <h3 class="text-base font-bold text-[#1A1F3A]" data-sd-id="75">Design Studios</h3>
+                                <p class="text-xs text-gray-400 mt-0.5 font-medium" data-sd-id="76">Contact: <span class="text-gray-600" data-sd-id="77">Lisa Chen</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-8" data-sd-id="78">
+                            <div class="text-right" data-sd-id="79">
+                                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-widest" data-sd-id="80">Active</span>
+                                <p class="text-[11px] text-gray-400 mt-1.5" data-sd-id="81">Last Interaction: Nov 28, 2025</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full border-2 border-gray-100" data-sd-id="82"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="shrink-0 p-8 border-t border-gray-100 flex items-center justify-between bg-gray-50/50" data-sd-id="83">
+                <button id="cancel-btn" class="h-12 px-6 rounded-xl text-sm font-semibold text-gray-500 hover:text-[#1A1F3A] transition-colors" data-sd-id="84">
+                    Cancel Workflow
+                </button>
+                <div class="flex items-center gap-4" data-sd-id="85">
+                    <!-- Hidden for Step 1 as per design requirement -->
+                    <button id="back-btn" class="hidden h-12 px-6 rounded-xl text-sm font-semibold text-gray-400 border border-gray-200 cursor-not-allowed" data-sd-id="86">
+                        Back
+                    </button>
+                    <button id="next-btn" class="h-12 px-8 rounded-xl text-white font-bold text-sm zem-gradient btn-primary flex items-center gap-2" data-sd-id="87">
+                        <span data-sd-id="88">Next: Select Project</span>
+                        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Interaction Script -->
+    <script>
+        function selectClient(element) {
+            // Remove selection from all cards
+            document.querySelectorAll('.client-card').forEach(card => {
+                card.classList.remove('selected');
+                // Reset checkmark visual
+                const checkContainer = card.querySelector('div:last-child > div:last-child');
+                checkContainer.classList.remove('zem-gradient', 'text-white', 'shadow-lg');
+                checkContainer.classList.add('border-2', 'border-gray-100');
+                checkContainer.innerHTML = '';
+            });
+
+            // Add selection to clicked card
+            element.classList.add('selected');
+            const checkContainer = element.querySelector('div:last-child > div:last-child');
+            checkContainer.classList.remove('border-2', 'border-gray-100');
+            checkContainer.classList.add('zem-gradient', 'text-white', 'shadow-lg');
+            checkContainer.innerHTML = '<iconify-icon icon="lucide:check" class="text-sm"></iconify-icon>';
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+        }
+
+        // Search highlight effect simulation
+        const searchInput = document.getElementById('client-search');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.client-card').forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                const contact = card.querySelector('p span').textContent.toLowerCase();
+                if (name.includes(query) || contact.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Close logic simulation
+        document.getElementById('cancel-btn').addEventListener('click', () => {
+            if(confirm('Are you sure you want to cancel the Document Generation Wizard? All progress will be lost.')) {
+                document.querySelector('.modal-overlay').style.opacity = '0';
+                setTimeout(() => {
+                    alert('Wizard closed. Returning to Dashboard.');
+                }, 300);
+            }
+        });
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            const selectedClient = document.querySelector('.client-card.selected h3').textContent;
+            console.log('Proceeding with client:', selectedClient);
+            // Transition would happen here
+        });
+    </script>
+
+</body></html>

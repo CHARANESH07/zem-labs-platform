@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEM Labs | Tablet Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            /* Design Tokens from CRM Spec & ZEM Labs Brand */
+            --color-neutral-0: #FFFFFF;
+            --color-neutral-50: #F5F7F9;
+            --color-neutral-100: #EFF1F3;
+            --color-neutral-200: #E2E4E6;
+            --color-neutral-400: #9BA0A6;
+            --color-neutral-600: #4E525A;
+            --color-neutral-900: #0D0F14;
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --radius-control: 10px;
+            --radius-surface: 14px;
+            --shadow-raised: 0 2px 5px rgba(13,15,20,.08), 0 1px 1px rgba(13,15,20,.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+            background-color: var(--color-neutral-50);
+        }
+
+        .text-heading-page { font-size: 23.5px; line-height: 30px; font-weight: 600; letter-spacing: -0.3px; }
+        .text-body-regular { font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: -0.1px; }
+        .text-label-caps { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+
+        .bg-gradient-zem {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+        }
+
+        /* 3D Animated Background System */
+        .visual-system {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .float-node {
+            position: absolute;
+            background: radial-gradient(circle, #fff 0%, transparent 70%);
+            border-radius: 50%;
+            animation: drift 25s infinite linear;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -60px) scale(1.1); }
+            66% { transform: translate(-20px, -120px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .line-connector {
+            position: absolute;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            height: 1px;
+            width: 300px;
+            transform-origin: left;
+        }
+
+        /* Tablet Optimized Controls */
+        .tablet-input {
+            height: 48px;
+            border-radius: var(--radius-control);
+            border: 1px solid var(--color-neutral-200);
+            padding: 0 16px;
+            transition: all 150ms ease-out;
+            background: var(--color-neutral-0);
+        }
+
+        .tablet-input:focus {
+            outline: none;
+            border-color: var(--color-blue);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        .tablet-button {
+            height: 52px;
+            border-radius: var(--radius-control);
+            font-weight: 600;
+            transition: all 150ms ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tablet-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive Layout Overrides */
+        @media (min-width: 768px) {
+            .sidebar-tablet {
+                width: 300px;
+                min-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex flex-col md:flex-row bg-[#F9FAFB]" data-sd-id="1">
+        
+        <!-- Left Sidebar: Brand & Visualization -->
+        <!-- Fixed 300px width on tablet landscape for Golden Ratio balance -->
+        <aside class="sidebar-tablet bg-[#1A1D25] relative hidden md:flex flex-col items-center justify-between p-10 overflow-hidden border-r border-white/5" data-sd-id="2">
+            <!-- 3D Visualization Elements -->
+            <div class="visual-system" data-sd-id="3">
+                <div class="float-node w-32 h-32 opacity-20" style="top: 10%; left: 20%; animation-delay: 0s;" data-sd-id="4"></div>
+                <div class="float-node w-24 h-24 opacity-10" style="bottom: 15%; right: 10%; animation-delay: -5s;" data-sd-id="5"></div>
+                <div class="float-node w-40 h-40 opacity-15" style="top: 45%; left: 60%; animation-delay: -10s;" data-sd-id="6"></div>
+                
+                <div class="line-connector rotate-[30deg]" style="top: 20%; left: 10%;" data-sd-id="7"></div>
+                <div class="line-connector rotate-[-45deg]" style="bottom: 30%; left: 20%;" data-sd-id="8"></div>
+                <div class="line-connector rotate-[110deg]" style="top: 50%; right: 0;" data-sd-id="9"></div>
+            </div>
+
+            <!-- Brand Logo Mark -->
+            <div class="relative z-10 flex flex-col items-center" data-sd-id="10">
+                <div class="w-16 h-16 bg-white p-3 rounded-[14px] shadow-2xl mb-6" data-sd-id="11">
+                    <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs Logo" class="w-full h-full object-contain" data-sd-id="12">
+                </div>
+                <div class="text-center" data-sd-id="13">
+                    <h2 class="text-white text-xl font-bold tracking-tight" data-sd-id="14">ZEM Labs</h2>
+                    <p class="text-blue-400/80 text-[10px] uppercase font-semibold tracking-[0.2em] mt-1" data-sd-id="15">Intelligent Solutions</p>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer Info -->
+            <div class="relative z-10 text-center" data-sd-id="16">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-4" data-sd-id="17">
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" data-sd-id="18"></div>
+                    <span class="text-white/50 text-[10px] font-medium uppercase tracking-widest" data-sd-id="19">System Operational</span>
+                </div>
+                <p class="text-white/30 text-[11px]" data-sd-id="20">v4.2.0 • Build 2025.12</p>
+            </div>
+        </aside>
+
+        <!-- Main Content: Login Form -->
+        <main class="flex-1 flex flex-col items-center justify-center p-8 md:p-12 lg:p-20 relative overflow-hidden" data-sd-id="21">
+            <!-- Mobile/Portrait Header (Hidden on Landscape) -->
+            <div class="md:hidden flex flex-col items-center mb-10" data-sd-id="22">
+                <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="Logo" class="w-12 h-12 mb-4" data-sd-id="23">
+                <h2 class="text-[#1A1F3A] text-xl font-bold" data-sd-id="24">ZEM Labs</h2>
+            </div>
+
+            <!-- Login Card Container -->
+            <div class="w-full max-w-[440px] flex flex-col" data-sd-id="25">
+                <header class="mb-10 text-center md:text-left" data-sd-id="26">
+                    <h1 class="text-heading-page text-[#1A1F3A] mb-2" data-sd-id="27">Internal Access</h1>
+                    <p class="text-body-regular text-neutral-600" data-sd-id="28">Please authenticate with your corporate credentials.</p>
+                </header>
+
+                <!-- Form -->
+                <form class="space-y-5" onsubmit="return false" data-sd-id="29">
+                    <div data-sd-id="30">
+                        <label for="email" class="text-label-caps text-neutral-600 mb-2 block" data-sd-id="31">Email Address</label>
+                        <div class="relative group" data-sd-id="32">
+                            <span class="absolute inset-y-0 left-4 flex items-center pointer-events-none" data-sd-id="33">
+                                <iconify-icon icon="lucide:mail" class="text-neutral-400 group-focus-within:text-blue-600 transition-colors text-lg"></iconify-icon>
+                            </span>
+                            <input type="email" id="email" placeholder="stephen@zemlabs.com" class="tablet-input w-full pl-12 text-[#1A1F3A]" data-sd-id="34">
+                        </div>
+                    </div>
+
+                    <div data-sd-id="35">
+                        <div class="flex items-center justify-between mb-2" data-sd-id="36">
+                            <label for="password" class="text-label-caps text-neutral-600" data-sd-id="37">Password</label>
+                            <a href="#" id="forgot-password-link" class="text-[13px] font-medium text-blue-600 hover:text-blue-700 transition-colors" data-sd-id="38">Recover</a>
+                        </div>
+                        <div class="relative group" data-sd-id="39">
+                            <span class="absolute inset-y-0 left-4 flex items-center pointer-events-none" data-sd-id="40">
+                                <iconify-icon icon="lucide:lock" class="text-neutral-400 group-focus-within:text-blue-600 transition-colors text-lg"></iconify-icon>
+                            </span>
+                            <input type="password" id="password" placeholder="••••••••" class="tablet-input w-full pl-12 text-[#1A1F3A]" data-sd-id="41">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1" data-sd-id="42">
+                        <label class="flex items-center gap-3 cursor-pointer group" data-sd-id="43">
+                            <input type="checkbox" class="w-5 h-5 rounded border-neutral-300 text-blue-600 focus:ring-blue-500 transition-all cursor-pointer" data-sd-id="44">
+                            <span class="text-[13px] text-neutral-600 group-hover:text-[#1A1F3A]" data-sd-id="45">Remember session</span>
+                        </label>
+                    </div>
+
+                    <button id="login-cta" class="tablet-button w-full bg-gradient-zem text-white shadow-lg shadow-blue-500/10 mt-4 active:scale-[0.97]" data-sd-id="46">
+                        <span data-sd-id="47">Secure Login</span>
+                        <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+                    </button>
+                </form>
+
+                <!-- Demo Role Switcher (Tablet Specific) -->
+                <div class="mt-12 p-5 bg-white rounded-[14px] border border-neutral-200 shadow-sm" data-sd-id="48">
+                    <div class="flex items-center gap-2 mb-4 border-b border-neutral-100 pb-3" data-sd-id="49">
+                        <iconify-icon icon="lucide:key" class="text-blue-500"></iconify-icon>
+                        <h3 class="text-label-caps text-[#1A1F3A]" data-sd-id="50">Demo Environments</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3" data-sd-id="51">
+                        <button onclick="document.getElementById('email').value='superadmin@zemlabs'" class="p-3 text-left bg-neutral-50 rounded-lg hover:bg-neutral-100 transition-colors border border-neutral-100" data-sd-id="52">
+                            <span class="block text-[11px] font-semibold text-[#1A1F3A] mb-1" data-sd-id="53">Super Admin</span>
+                            <span class="block text-[10px] text-neutral-400 truncate" data-sd-id="54">Full clearance</span>
+                        </button>
+                        <button onclick="document.getElementById('email').value='accounts@zemlabs'" class="p-3 text-left bg-neutral-50 rounded-lg hover:bg-neutral-100 transition-colors border border-neutral-100" data-sd-id="55">
+                            <span class="block text-[11px] font-semibold text-[#1A1F3A] mb-1" data-sd-id="56">Financial Ops</span>
+                            <span class="block text-[10px] text-neutral-400 truncate" data-sd-id="57">Accounts/Audit</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer Security Badges -->
+                <footer class="mt-12 flex items-center justify-between gap-4 px-2" data-sd-id="58">
+                    <div class="flex items-center gap-2 text-neutral-400" data-sd-id="59">
+                        <iconify-icon icon="lucide:shield-check" class="text-lg"></iconify-icon>
+                        <span class="text-[10px] font-bold uppercase tracking-wider" data-sd-id="60">MFA Protected</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-neutral-400" data-sd-id="61">
+                        <iconify-icon icon="lucide:fingerprint" class="text-lg"></iconify-icon>
+                        <span class="text-[10px] font-bold uppercase tracking-wider" data-sd-id="62">ISO 27001</span>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <!-- Quick Action Floating Theme Toggle -->
+        <div class="fixed bottom-8 right-8 flex flex-col gap-3" data-sd-id="63">
+            <button id="theme-toggle" class="w-12 h-12 rounded-full bg-white shadow-raised border border-neutral-200 flex items-center justify-center text-[#1A1F3A] hover:bg-neutral-50 transition-colors" data-sd-id="64">
+                <iconify-icon icon="lucide:sun" class="text-xl"></iconify-icon>
+            </button>
+            <button id="help-trigger" class="w-12 h-12 rounded-full bg-white shadow-raised border border-neutral-200 flex items-center justify-center text-neutral-600 hover:bg-neutral-50 transition-colors" data-sd-id="65">
+                <iconify-icon icon="lucide:help-circle" class="text-xl"></iconify-icon>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Interactive Elements for Demo
+        const themeToggle = document.getElementById('theme-toggle');
+        const loginBtn = document.getElementById('login-cta');
+
+        loginBtn.addEventListener('click', () => {
+            loginBtn.innerHTML = `
+                <iconify-icon icon="lucide:loader-2" class="animate-spin text-xl"></iconify-icon>
+                <span>Authenticating...</span>
+            `;
+            setTimeout(() => {
+                loginBtn.innerHTML = `
+                    <span>Secure Login</span>
+                    <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+                `;
+            }, 1500);
+        });
+
+        themeToggle.addEventListener('click', () => {
+            const icon = themeToggle.querySelector('iconify-icon');
+            if(icon.getAttribute('icon') === 'lucide:sun') {
+                icon.setAttribute('icon', 'lucide:moon');
+                document.body.style.backgroundColor = '#0D0F14';
+            } else {
+                icon.setAttribute('icon', 'lucide:sun');
+                document.body.style.backgroundColor = 'var(--color-neutral-50)';
+            }
+        });
+    </script>
+
+</body></html>

@@ -1,0 +1,18 @@
+{
+    "pack":  {
+                 "data":  {
+                              "documentId":  "cmsr6nipo0004wgc8ommkqtr3",
+                              "documentNumber":  "ZEM-PACK-2026-0001",
+                              "jobId":  "cmsr6niq70005wgc8exgvaf70"
+                          },
+                 "reused":  false
+             },
+    "invoice":  {
+                    "data":  {
+                                 "documentId":  "cmsr6nj0l000awgc87g5efse9",
+                                 "documentNumber":  "ZEM-INV-2026-0001",
+                                 "jobId":  "cmsr6nj0q000bwgc8ohwjkpbb"
+                             },
+                    "reused":  false
+                }
+}

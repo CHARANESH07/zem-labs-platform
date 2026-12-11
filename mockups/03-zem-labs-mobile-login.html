@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEM Labs Mobile Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        .bg-gradient-zem {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+        }
+
+        .btn-active:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        /* Custom focus ring for mobile accessibility */
+        input:focus {
+            outline: none;
+            border-color: var(--color-blue);
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Root Container: Full screen mobile viewport -->
+    <div class="w-full h-screen flex flex-col bg-white" data-sd-id="1">
+        
+        <!-- Header: Optional Branding Space / Safe Area pt-14 -->
+        <header class="shrink-0 pt-14 pb-8 flex flex-col items-center" data-sd-id="2">
+            <div class="w-16 h-16 bg-[#1A1D25] rounded-xl flex items-center justify-center shadow-lg p-2.5 mb-4" data-sd-id="3">
+                <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs Logo" class="w-full h-full object-contain" data-sd-id="4">
+            </div>
+            <h1 class="text-[#1A1F3A] text-xl font-bold tracking-tight" data-sd-id="5">ZEM Labs</h1>
+            <p class="text-[10px] text-gray-400 font-semibold uppercase tracking-[0.2em] mt-1" data-sd-id="6">Building Intelligent Solutions</p>
+        </header>
+
+        <!-- Main Content: Form and Info -->
+        <main class="flex-1 overflow-y-auto px-6 pb-8 no-scrollbar" data-sd-id="7">
+            
+            <div class="mb-8" data-sd-id="8">
+                <h2 class="text-2xl font-bold text-[#1A1F3A] mb-1" data-sd-id="9">Sign In</h2>
+                <p class="text-sm text-gray-500" data-sd-id="10">Access your internal command center.</p>
+            </div>
+
+            <form class="space-y-5" action="#" method="POST" data-sd-id="11">
+                <!-- Email Input -->
+                <div class="space-y-2" data-sd-id="12">
+                    <label for="email" class="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-1" data-sd-id="13">Internal Email</label>
+                    <div class="relative group" data-sd-id="14">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none" data-sd-id="15">
+                            <iconify-icon icon="lucide:mail" class="text-gray-400 text-lg"></iconify-icon>
+                        </span>
+                        <input id="email" name="email" type="email" required="" placeholder="name@zemlabs.com" class="block w-full h-[52px] pl-12 pr-4 bg-[#F9FAFB] border border-gray-100 rounded-2xl text-[15px] transition-all placeholder:text-gray-300 text-[#1A1F3A]" data-sd-id="16">
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div class="space-y-2" data-sd-id="17">
+                    <div class="flex items-center justify-between ml-1" data-sd-id="18">
+                        <label for="password" class="text-[11px] font-bold text-gray-400 uppercase tracking-widest" data-sd-id="19">Password</label>
+                        <a href="#" id="forgot-password-link" class="text-[11px] font-semibold text-[#0066FF]" data-sd-id="20">Forgot?</a>
+                    </div>
+                    <div class="relative group" data-sd-id="21">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none" data-sd-id="22">
+                            <iconify-icon icon="lucide:lock" class="text-gray-400 text-lg"></iconify-icon>
+                        </span>
+                        <input id="password" name="password" type="password" required="" placeholder="••••••••" class="block w-full h-[52px] pl-12 pr-4 bg-[#F9FAFB] border border-gray-100 rounded-2xl text-[15px] transition-all placeholder:text-gray-300 text-[#1A1F3A]" data-sd-id="23">
+                    </div>
+                </div>
+
+                <!-- Remember Me -->
+                <div class="flex items-center py-2" data-sd-id="24">
+                    <input id="remember-me" name="remember-me" type="checkbox" class="h-5 w-5 text-[#0066FF] border-gray-200 rounded-md focus:ring-0" data-sd-id="25">
+                    <label for="remember-me" class="ml-3 text-sm text-gray-600 font-medium" data-sd-id="26">Keep me signed in</label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="login-btn" class="w-full h-[56px] flex items-center justify-center rounded-2xl text-white font-bold text-[16px] bg-gradient-zem shadow-lg shadow-blue-500/20 btn-active transition-all mt-4" data-sd-id="27">
+                    Enter Platform
+                    <iconify-icon icon="lucide:arrow-right" class="ml-2 text-lg"></iconify-icon>
+                </button>
+            </form>
+
+            <!-- Quick Access / Demo Hints (Mobile optimized) -->
+            <div class="mt-10 p-5 bg-[#F9FAFB] rounded-2xl border border-gray-50" data-sd-id="28">
+                <div class="flex items-center gap-2 mb-4" data-sd-id="29">
+                    <iconify-icon icon="lucide:zap" class="text-[#0066FF]"></iconify-icon>
+                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest" data-sd-id="30">Demo Sandbox Profiles</h3>
+                </div>
+                <div class="grid grid-cols-1 gap-3" data-sd-id="31">
+                    <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-gray-100 active:bg-blue-50 transition-colors cursor-pointer demo-hint" data-email="admin@zemlabs" data-sd-id="32">
+                        <span class="text-xs font-semibold text-gray-700" data-sd-id="33">Administrator</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-300"></iconify-icon>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-gray-100 active:bg-blue-50 transition-colors cursor-pointer demo-hint" data-email="pm@zemlabs" data-sd-id="34">
+                        <span class="text-xs font-semibold text-gray-700" data-sd-id="35">Project Manager</span>
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-300"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessibility Note -->
+            <p class="mt-8 text-center text-[11px] text-gray-400 font-medium leading-relaxed" data-sd-id="36">
+                By signing in, you agree to ZEM Labs Internal <br> Data Protection &amp; Compliance policies.
+            </p>
+        </main>
+
+        <!-- Footer: Security Indicators / Safe Area pb-[34px] -->
+        <footer class="shrink-0 pb-[34px] pt-4 px-6 border-t border-gray-50" data-sd-id="37">
+            <div class="flex items-center justify-between text-gray-400" data-sd-id="38">
+                <div class="flex items-center gap-2" data-sd-id="39">
+                    <iconify-icon icon="lucide:shield-check" class="text-[#10B981]"></iconify-icon>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" data-sd-id="40">Secure TLS 1.3</span>
+                </div>
+                <div class="flex items-center gap-2" data-sd-id="41">
+                    <iconify-icon icon="lucide:fingerprint" class="text-[#0066FF]"></iconify-icon>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" data-sd-id="42">MFA Enabled</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Interactive Demo Hints
+        document.querySelectorAll('.demo-hint').forEach(hint => {
+            hint.addEventListener('click', () => {
+                const email = hint.getAttribute('data-email');
+                const emailInput = document.getElementById('email');
+                emailInput.value = email;
+                emailInput.focus();
+                
+                // Visual feedback
+                hint.classList.add('bg-blue-50', 'border-blue-100');
+                setTimeout(() => {
+                    hint.classList.remove('bg-blue-50', 'border-blue-100');
+                }, 400);
+            });
+        });
+
+        // Simple Form Feedback
+        document.getElementById('login-btn').addEventListener('click', (e) => {
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+            
+            if(email && pass) {
+                console.log('Mobile login attempt for:', email);
+            }
+        });
+    </script>
+
+</body></html>

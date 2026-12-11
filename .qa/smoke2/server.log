@@ -1,0 +1,127 @@
+
+> zem-labs-platform@1.0.0 dev
+> next dev
+
+   ▲ Next.js 15.5.23
+   - Local:        http://localhost:3000
+   - Network:      http://10.114.167.28:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     · serverActions
+
+ ✓ Starting...
+ ✓ Ready in 2.1s
+ ✓ Compiled /middleware in 431ms (115 modules)
+ ○ Compiling /api/auth/login ...
+ ✓ Compiled /api/auth/login in 1625ms (487 modules)
+ POST /api/auth/login 200 in 1986ms
+ ✓ Compiled /api/auth/me in 367ms (491 modules)
+ GET /api/auth/me 200 in 514ms
+ POST /api/auth/login 200 in 140ms
+ ✓ Compiled /api/projects in 147ms (493 modules)
+ GET /api/projects 200 in 221ms
+ ✓ Compiled /api/clients in 128ms (496 modules)
+ GET /api/clients?q=cmsr94rvy0005wg6cy8nwytdm 200 in 256ms
+ ○ Compiling /api/generate ...
+ ✓ Compiled /api/generate in 971ms (814 modules)
+ POST /api/generate 422 in 4086ms
+ POST /api/auth/login 200 in 138ms
+ GET /api/projects 200 in 33ms
+ ✓ Compiled /api/projects/[id] in 267ms (816 modules)
+ GET /api/projects/cmsr9ykkg000bwg6czoxgq1nl 200 in 1045ms
+ POST /api/generate 202 in 105ms
+ ✓ Compiled /api/jobs/[id] in 186ms (818 modules)
+ GET /api/jobs/cmsrhdawa000cwgg80butzwp3 200 in 950ms
+ POST /api/auth/login 200 in 132ms
+ GET /api/projects 200 in 35ms
+ GET /api/projects/cmsr9ykkg000bwg6czoxgq1nl 200 in 39ms
+ POST /api/auth/login 200 in 113ms
+ GET /api/projects 200 in 43ms
+ GET /api/projects/cmsr9ykkg000bwg6czoxgq1nl 200 in 47ms
+ POST /api/auth/login 200 in 110ms
+ POST /api/auth/login 200 in 112ms
+ POST /api/auth/login 200 in 114ms
+ GET /api/projects 200 in 26ms
+ GET /api/projects/cmsr9ykkg000bwg6czoxgq1nl 200 in 38ms
+ POST /api/auth/login 200 in 109ms
+ GET /api/projects 200 in 28ms
+ GET /api/projects/cmsr9ykkg000bwg6czoxgq1nl 200 in 36ms
+ POST /api/auth/login 200 in 110ms
+ POST /api/auth/login 200 in 113ms
+ POST /api/generate 202 in 102ms
+ POST /api/generate 202 in 49ms
+ POST /api/auth/login 200 in 121ms
+ GET /api/clients 200 in 32ms
+ ✓ Compiled /api/clients/[id] in 227ms (818 modules)
+ DELETE /api/clients/cmsr94rvy0005wg6cy8nwytdm 200 in 976ms
+ GET /api/clients?q=Naveen%20Kumar 200 in 30ms
+ POST /api/auth/login 200 in 137ms
+ PATCH /api/clients/cmsr94rvy0005wg6cy8nwytdm 200 in 39ms
+ GET /api/jobs/none 404 in 39ms
+ GET /api/projects 200 in 39ms
+ POST /api/auth/login 200 in 121ms
+ GET /api/projects 200 in 22ms
+ POST /api/auth/login 200 in 113ms
+ DELETE /api/projects/27756 404 in 34ms
+ GET /api/projects/27756 404 in 22ms
+ ✓ Compiled /api/documents/[id] in 247ms (820 modules)
+ DELETE /api/documents/cmsrhdaw5000bwgg8l8nxkjj4 200 in 982ms
+ ✓ Compiled /api/documents/[id]/download in 197ms (822 modules)
+ GET /api/documents/cmsrhdaw5000bwgg8l8nxkjj4/download 403 in 1028ms
+ GET /api/documents/cmsrhdaw5000bwgg8l8nxkjj4/download 403 in 32ms
+ POST /api/auth/login 200 in 116ms
+ DELETE /api/projects/cmsr86hap0003wgp8oyazk6z2 200 in 41ms
+ GET /api/projects/cmsr86hap0003wgp8oyazk6z2 200 in 33ms
+ POST /api/auth/login 200 in 116ms
+ PATCH /api/projects/cmsr86hap0003wgp8oyazk6z2 200 in 43ms
+ GET /api/projects/cmsr86hap0003wgp8oyazk6z2 200 in 26ms
+ POST /api/auth/login 200 in 110ms
+ GET /api/projects/cmsr9ykkg000bwg6czoxgq1nl 200 in 34ms
+ ✓ Compiled /api/quotations/[id] in 253ms (824 modules)
+ DELETE /api/quotations/cmsrhdaw00008wgg8mtmr36g8 200 in 1000ms
+ ✓ Compiled /api/invoices/[id] in 226ms (826 modules)
+ DELETE /api/invoices/cmsrheevp000zwgg8alq989jz 200 in 965ms
+ ✓ Compiled /api/payments/[id] in 210ms (828 modules)
+ DELETE /api/payments/cmsrafr2s000twg6cgf3ha59s 200 in 942ms
+ POST /api/auth/login 200 in 119ms
+ ✓ Compiled /api/payments in 303ms (830 modules)
+ GET /api/payments 200 in 442ms
+ POST /api/auth/login 200 in 127ms
+ ○ Compiling /clients ...
+ ✓ Compiled /clients in 5.8s (4500 modules)
+ GET /clients 200 in 6420ms
+ ✓ Compiled in 700ms (1806 modules)
+ ○ Compiling /projects ...
+ ✓ Compiled /projects in 631ms (4524 modules)
+ GET /projects 200 in 1244ms
+ ○ Compiling /documents ...
+ ✓ Compiled /documents in 655ms (4529 modules)
+ GET /documents 200 in 1304ms
+ ○ Compiling /quotations ...
+ ✓ Compiled /quotations in 1840ms (4526 modules)
+ GET /quotations 200 in 2272ms
+ ○ Compiling /invoices ...
+ ✓ Compiled /invoices in 671ms (4530 modules)
+ GET /invoices 200 in 1050ms
+ ○ Compiling /payments ...
+ ✓ Compiled /payments in 1427ms (4542 modules)
+ GET /payments 200 in 1799ms
+ ✓ Compiled in 273ms (1811 modules)
+ ✓ Compiled in 950ms (1811 modules)
+ ✓ Compiled in 547ms (1811 modules)
+ ✓ Compiled in 530ms (1811 modules)
+ ✓ Compiled in 502ms (1811 modules)
+ ✓ Compiled in 575ms (1811 modules)
+ ✓ Compiled in 653ms (1811 modules)
+ ✓ Compiled in 1019ms (1811 modules)
+ ✓ Compiled in 588ms (1811 modules)
+ ✓ Compiled in 581ms (1811 modules)
+ ✓ Compiled in 547ms (1811 modules)
+ ✓ Compiled in 603ms (1811 modules)
+ ✓ Compiled in 1107ms (1811 modules)
+ ✓ Compiled in 595ms (1811 modules)
+ ✓ Compiled in 608ms (1811 modules)
+ ✓ Compiled in 517ms (1811 modules)
+ ✓ Compiled in 799ms (1811 modules)
+ ✓ Compiled in 1065ms (1811 modules)
+ ✓ Compiled in 577ms (1811 modules)

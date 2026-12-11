@@ -1,0 +1,5 @@
+﻿COMPANY upserted: {"id":"cmsris1az0001wgqo4f2ziqf4","organizationId":"cmspr7ysr0000wga8kgioalri","name":"ZEMLABS","legalName":"ZEMLABS","address":null,"email":"connect@zemlabs.in","phone":"9880601004","gstin":"","tagline":"Building Intelligent Solutions","website":"www.zemlabs.in","logoPath":"public/zemlabs-logo.jpeg","bankAccountName":null,"bankName":null,"bankAccountNumber":null,"bankIfsc":null,"bankUpi":null,"authorizedSignatory":null,"authorizedDesignation":null,"signatureDate":null,"createdAt":"2026-08-13T12:54:03.419Z","updatedAt":"2026-08-13T12:54:03.419Z"}
+INV-0005 refs -> {
+  quotationId: 'cmsrg1qrn000cwgx49dx3jgfr',
+  agreementId: 'cmsrg66gh001gwgx464biqsxw'
+}

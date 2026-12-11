@@ -1,0 +1,592 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Operations | ZEM Labs Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --color-success: #10B981;
+            --color-warning: #F59E0B;
+            --color-error: #EF4444;
+            --color-neutral-50: #F5F7F9;
+            --color-neutral-100: #EFF1F3;
+            --color-neutral-200: #E2E4E6;
+            --color-neutral-350: #D2D5D9;
+            --color-neutral-400: #9BA0A6;
+            --color-neutral-600: #4E525A;
+            --color-neutral-900: #0D0F14;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #FFFFFF;
+            color: var(--color-neutral-900);
+            margin: 0;
+        }
+
+        /* Typography per Spec */
+        .text-kpi-value { font-weight: 600; font-size: 31.5px; line-height: 38px; letter-spacing: -0.4px; }
+        .text-heading-page { font-weight: 600; font-size: 23.5px; line-height: 30px; letter-spacing: -0.3px; }
+        .text-heading-brand { font-weight: 600; font-size: 16px; line-height: 22px; letter-spacing: -0.25px; }
+        .text-label-caps { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .text-label-score { font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: 0; }
+        
+        .bg-gradient-blue { background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%); }
+        .shadow-raised { box-shadow: 0 2px 5px rgba(13,15,20,.08), 0 1px 1px rgba(13,15,20,.05); }
+        .shadow-floating { box-shadow: 0 12px 32px -4px rgba(13,15,20,.22), 0 2px 6px rgba(13,15,20,.10); }
+
+        .sidebar-active {
+            background-color: white;
+            color: var(--color-navy);
+            box-shadow: var(--shadow-raised);
+            border-radius: 10px;
+        }
+
+        .financial-table th {
+            padding: 12px 18px;
+            background-color: var(--color-neutral-50);
+            border-bottom: 1px solid var(--color-neutral-200);
+            text-align: left;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-neutral-600);
+        }
+
+        .financial-table td {
+            padding: 20px 18px;
+            border-bottom: 1px solid var(--color-neutral-100);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Bar chart animation */
+        .bar-grow { transition: height 1s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* Status Badge Variants */
+        .badge-paid { background: #E2F4E6; color: #147A3A; }
+        .badge-overdue { background: #FDE8E5; color: #B42318; }
+        .badge-pending { background: #FBF0DA; color: #A66A08; }
+        .badge-partial { background: #E0F2FE; color: #0369A1; }
+    </style>
+</head>
+<body>
+
+<div class="flex min-h-screen" data-sd-id="1">
+    <!-- Sidebar Navigation -->
+    <aside class="w-[280px] bg-[#1A1F3A] flex flex-col fixed h-full z-50 text-white/70 overflow-y-auto no-scrollbar transition-all duration-300" data-sd-id="2">
+        <div class="p-6 pb-2" data-sd-id="3">
+            <!-- Brand Block -->
+            <div class="flex items-center gap-3 mb-8" data-sd-id="4">
+                <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center p-1.5 shadow-lg" data-sd-id="5">
+                    <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs" class="w-full h-full object-contain" data-sd-id="6">
+                </div>
+                <div data-sd-id="7">
+                    <h2 class="text-heading-brand text-white" data-sd-id="8">ZEM Labs</h2>
+                    <p class="text-[10px] text-white/40 font-semibold uppercase tracking-widest" data-sd-id="9">Financial Ops</p>
+                </div>
+            </div>
+
+            <!-- Role-Specific Navigation -->
+            <nav class="space-y-1" data-sd-id="10">
+                <a href="#" id="nav-dashboard" class="flex items-center gap-3 px-3 py-2.5 sidebar-active group" data-sd-id="11">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-lg"></iconify-icon>
+                    <span class="text-[14px] font-medium" data-sd-id="12">Dashboard</span>
+                </a>
+                <a href="#" id="nav-invoices" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-colors group" data-sd-id="13">
+                    <iconify-icon icon="lucide:file-invoice" class="text-lg group-hover:text-white"></iconify-icon>
+                    <span class="text-[14px]" data-sd-id="14">Invoices</span>
+                </a>
+                <a href="#" id="nav-payments" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-colors group" data-sd-id="15">
+                    <iconify-icon icon="lucide:wallet" class="text-lg group-hover:text-white"></iconify-icon>
+                    <span class="text-[14px]" data-sd-id="16">Payments</span>
+                </a>
+                <a href="#" id="nav-receipts" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-colors group" data-sd-id="17">
+                    <iconify-icon icon="lucide:receipt" class="text-lg group-hover:text-white"></iconify-icon>
+                    <span class="text-[14px]" data-sd-id="18">Receipts</span>
+                </a>
+                <a href="#" id="nav-financial-docs" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-colors group" data-sd-id="19">
+                    <iconify-icon icon="lucide:folder-closed" class="text-lg group-hover:text-white"></iconify-icon>
+                    <span class="text-[14px]" data-sd-id="20">Financial Documents</span>
+                </a>
+                <a href="#" id="nav-analytics" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-colors group" data-sd-id="21">
+                    <iconify-icon icon="lucide:bar-chart-big" class="text-lg group-hover:text-white"></iconify-icon>
+                    <span class="text-[14px]" data-sd-id="22">Financial Analytics</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- User Block -->
+        <div class="mt-auto p-6 border-t border-white/5" data-sd-id="23">
+            <div class="flex items-center gap-3" data-sd-id="24">
+                <div class="w-10 h-10 rounded-full bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400 font-bold overflow-hidden shadow-inner" data-sd-id="25">
+                    LW
+                </div>
+                <div class="min-w-0" data-sd-id="26">
+                    <p class="text-[14px] font-semibold text-white truncate" data-sd-id="27">Lisa Wong</p>
+                    <p class="text-[11px] text-white/40 uppercase font-bold tracking-tight" data-sd-id="28">Accounts Manager</p>
+                </div>
+                <button id="logout-trigger" class="ml-auto text-white/20 hover:text-white transition-colors" data-sd-id="29">
+                    <iconify-icon icon="lucide:log-out"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 ml-[280px] bg-white relative" data-sd-id="30">
+        <!-- Header (67px) -->
+        <header class="h-[67px] border-b border-neutral-200 px-[18px] flex items-center justify-between sticky top-0 bg-white/90 backdrop-blur-md z-40" data-sd-id="31">
+            <div class="flex items-center gap-4" data-sd-id="32">
+                <h1 class="text-heading-page text-neutral-900" data-sd-id="33">Financial Command Center</h1>
+                <div class="h-4 w-px bg-neutral-200" data-sd-id="34"></div>
+                <div class="flex items-center gap-2 bg-neutral-50 px-3 py-1 rounded-full border border-neutral-200" data-sd-id="35">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse" data-sd-id="36"></div>
+                    <span class="text-[11px] font-bold text-neutral-600 uppercase tracking-widest" data-sd-id="37">Active Clearance</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-5" data-sd-id="38">
+                <!-- Global Search -->
+                <div class="relative group" data-sd-id="39">
+                    <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 group-focus-within:text-blue-600 transition-colors"></iconify-icon>
+                    <input type="text" placeholder="Search Invoices, Clients..." class="w-[283px] h-[38px] bg-neutral-50 border border-neutral-200 rounded-xl pl-10 pr-4 text-[14px] outline-none focus:ring-4 focus:ring-blue-500/5 focus:border-blue-500/30 transition-all" data-sd-id="40">
+                </div>
+
+                <div class="flex items-center gap-4 border-l border-neutral-200 pl-4" data-sd-id="41">
+                    <button id="theme-switch" class="w-9 h-9 flex items-center justify-center rounded-xl text-neutral-600 hover:bg-neutral-50 transition-colors" data-sd-id="42">
+                        <iconify-icon icon="lucide:sun-medium" class="text-xl"></iconify-icon>
+                    </button>
+                    <div class="relative" data-sd-id="43">
+                        <button id="notifications-trigger" class="w-9 h-9 flex items-center justify-center rounded-xl text-neutral-600 hover:bg-neutral-50 transition-colors" data-sd-id="44">
+                            <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                        </button>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 border-2 border-white rounded-full" data-sd-id="45"></span>
+                    </div>
+                    <button id="share-report" class="bg-gradient-blue text-white h-[38px] px-4 rounded-xl text-[14px] font-semibold flex items-center gap-2 shadow-lg shadow-blue-500/20 hover:brightness-110 transition-all" data-sd-id="46">
+                        <iconify-icon icon="lucide:share-2"></iconify-icon>
+                        Share Report
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="p-[18px] space-y-6" data-sd-id="47">
+            
+            <!-- KPI Strip - Row 1 -->
+            <div class="grid grid-cols-3 gap-6" data-sd-id="48">
+                <!-- KPI 1 -->
+                <div class="bg-white p-6 rounded-[24px] border border-neutral-200 shadow-sm relative overflow-hidden group hover:border-blue-200 transition-all" data-sd-id="49">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-50/50 rounded-full blur-2xl group-hover:bg-blue-100/50 transition-colors" data-sd-id="50"></div>
+                    <p class="text-label-caps text-neutral-400 mb-1" data-sd-id="51">Total Invoiced</p>
+                    <div class="flex items-end justify-between relative z-10" data-sd-id="52">
+                        <h3 class="text-kpi-value text-navy" data-sd-id="53">$2.4M</h3>
+                        <div class="flex items-center gap-1 text-label-score text-green-700 bg-green-50 px-2 py-0.5 rounded-full" data-sd-id="54">
+                            <iconify-icon icon="lucide:trending-up"></iconify-icon>
+                            18%
+                        </div>
+                    </div>
+                </div>
+                <!-- KPI 2 -->
+                <div class="bg-white p-6 rounded-[24px] border border-neutral-200 shadow-sm relative overflow-hidden group hover:border-blue-200 transition-all" data-sd-id="55">
+                    <p class="text-label-caps text-neutral-400 mb-1" data-sd-id="56">Total Received</p>
+                    <div class="flex items-end justify-between relative z-10" data-sd-id="57">
+                        <h3 class="text-kpi-value text-navy" data-sd-id="58">$2.1M</h3>
+                        <div class="flex items-center gap-1 text-label-score text-green-700 bg-green-50 px-2 py-0.5 rounded-full" data-sd-id="59">
+                            <iconify-icon icon="lucide:trending-up"></iconify-icon>
+                            15%
+                        </div>
+                    </div>
+                </div>
+                <!-- KPI 3 -->
+                <div class="bg-white p-6 rounded-[24px] border border-neutral-200 shadow-sm relative overflow-hidden group hover:border-blue-200 transition-all" data-sd-id="60">
+                    <p class="text-label-caps text-neutral-400 mb-1" data-sd-id="61">Outstanding</p>
+                    <div class="flex items-end justify-between relative z-10" data-sd-id="62">
+                        <h3 class="text-kpi-value text-navy" data-sd-id="63">$340K</h3>
+                        <div class="flex items-center gap-1 text-label-score text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full" data-sd-id="64">
+                            <iconify-icon icon="lucide:info"></iconify-icon>
+                            3%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Strip - Row 2 -->
+            <div class="grid grid-cols-3 gap-6" data-sd-id="65">
+                <!-- KPI 4 -->
+                <div class="bg-white p-6 rounded-[24px] border border-red-100 shadow-sm group hover:border-red-200 transition-all" data-sd-id="66">
+                    <p class="text-label-caps text-red-500 mb-1 font-bold" data-sd-id="67">Critical Overdue</p>
+                    <div class="flex items-end justify-between" data-sd-id="68">
+                        <h3 class="text-kpi-value text-red-700" data-sd-id="69">$82,450</h3>
+                        <iconify-icon icon="lucide:alert-circle" class="text-red-600 text-2xl"></iconify-icon>
+                    </div>
+                </div>
+                <!-- KPI 5 -->
+                <div class="bg-white p-6 rounded-[24px] border border-neutral-200 shadow-sm group hover:border-blue-200 transition-all" data-sd-id="70">
+                    <p class="text-label-caps text-neutral-400 mb-1" data-sd-id="71">Pending Payments</p>
+                    <div class="flex items-end justify-between" data-sd-id="72">
+                        <h3 class="text-kpi-value text-navy" data-sd-id="73">24 <span class="text-base text-neutral-400 font-normal" data-sd-id="74">items</span></h3>
+                        <iconify-icon icon="lucide:clock-4" class="text-blue-600 text-2xl"></iconify-icon>
+                    </div>
+                </div>
+                <!-- KPI 6 -->
+                <div class="bg-white p-6 rounded-[24px] border border-neutral-200 shadow-sm group hover:border-blue-200 transition-all" data-sd-id="75">
+                    <p class="text-label-caps text-neutral-400 mb-1" data-sd-id="76">Partial Payments</p>
+                    <div class="flex items-end justify-between" data-sd-id="77">
+                        <h3 class="text-kpi-value text-navy" data-sd-id="78">8 <span class="text-base text-neutral-400 font-normal" data-sd-id="79">items</span></h3>
+                        <iconify-icon icon="lucide:pie-chart" class="text-blue-400 text-2xl"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Operational Grid (Golden Ratio: ~61.8% / 38.2%) -->
+            <div class="grid lg:grid-cols-12 gap-6 items-start" data-sd-id="80">
+                
+                <!-- Left: Invoice Management & Trends -->
+                <div class="lg:col-span-8 space-y-6" data-sd-id="81">
+                    
+                    <!-- Invoice Table -->
+                    <section class="bg-white border border-neutral-200 rounded-[32px] overflow-hidden shadow-sm" data-sd-id="82">
+                        <div class="p-6 border-b border-neutral-100 flex items-center justify-between" data-sd-id="83">
+                            <h2 class="text-heading-brand text-navy" data-sd-id="84">Recent Invoices</h2>
+                            <div class="flex items-center gap-3" data-sd-id="85">
+                                <button class="h-9 px-4 bg-neutral-50 text-neutral-600 border border-neutral-200 rounded-xl text-[13px] font-semibold hover:bg-neutral-100 transition-all" data-sd-id="86">Filter</button>
+                                <button class="h-9 px-4 bg-blue-50 text-blue-600 border border-blue-100 rounded-xl text-[13px] font-semibold hover:bg-blue-100 transition-all" data-sd-id="87">Export All</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto no-scrollbar" data-sd-id="88">
+                            <table class="w-full financial-table" data-sd-id="89">
+                                <thead data-sd-id="90">
+                                    <tr data-sd-id="91">
+                                        <th data-sd-id="92">Invoice #</th>
+                                        <th data-sd-id="93">Client</th>
+                                        <th data-sd-id="94">Amount</th>
+                                        <th data-sd-id="95">Due Date</th>
+                                        <th data-sd-id="96">Status</th>
+                                        <th class="text-right" data-sd-id="97">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-sd-id="98">
+                                    <tr class="hover:bg-neutral-50/50 transition-all cursor-pointer" data-sd-id="99">
+                                        <td class="font-mono text-[13px] text-blue-600 font-semibold" data-sd-id="100">INV-2025-084</td>
+                                        <td data-sd-id="101">
+                                            <div class="flex items-center gap-3" data-sd-id="102">
+                                                <div class="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold text-[11px]" data-sd-id="103">AS</div>
+                                                <span class="font-semibold text-navy" data-sd-id="104">Apex Systems</span>
+                                            </div>
+                                        </td>
+                                        <td class="font-semibold" data-sd-id="105">$24,500.00</td>
+                                        <td class="text-neutral-500" data-sd-id="106">Dec 15, 2025</td>
+                                        <td data-sd-id="107"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider badge-paid" data-sd-id="108">Paid</span></td>
+                                        <td class="text-right" data-sd-id="109">
+                                            <button class="text-neutral-400 hover:text-navy transition-colors" data-sd-id="110"><iconify-icon icon="lucide:more-horizontal" class="text-lg"></iconify-icon></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-neutral-50/50 transition-all cursor-pointer" data-sd-id="111">
+                                        <td class="font-mono text-[13px] text-blue-600 font-semibold" data-sd-id="112">INV-2025-082</td>
+                                        <td data-sd-id="113">
+                                            <div class="flex items-center gap-3" data-sd-id="114">
+                                                <div class="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600 font-bold text-[11px]" data-sd-id="115">NV</div>
+                                                <span class="font-semibold text-navy" data-sd-id="116">NexGen Ventures</span>
+                                            </div>
+                                        </td>
+                                        <td class="font-semibold" data-sd-id="117">$12,000.00</td>
+                                        <td class="text-red-500 font-semibold italic" data-sd-id="118">Overdue (2d)</td>
+                                        <td data-sd-id="119"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider badge-overdue" data-sd-id="120">Overdue</span></td>
+                                        <td class="text-right text-red-500" data-sd-id="121">
+                                            <button class="text-neutral-400 hover:text-red-600 transition-colors" data-sd-id="122"><iconify-icon icon="lucide:alert-circle" class="text-lg"></iconify-icon></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-neutral-50/50 transition-all cursor-pointer" data-sd-id="123">
+                                        <td class="font-mono text-[13px] text-blue-600 font-semibold" data-sd-id="124">INV-2025-079</td>
+                                        <td data-sd-id="125">
+                                            <div class="flex items-center gap-3" data-sd-id="126">
+                                                <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold text-[11px]" data-sd-id="127">SM</div>
+                                                <span class="font-semibold text-navy" data-sd-id="128">Swift Media</span>
+                                            </div>
+                                        </td>
+                                        <td class="font-semibold" data-sd-id="129">$45,000.00</td>
+                                        <td class="text-neutral-500" data-sd-id="130">Dec 20, 2025</td>
+                                        <td data-sd-id="131"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider badge-partial" data-sd-id="132">Partial</span></td>
+                                        <td class="text-right" data-sd-id="133">
+                                            <button class="text-neutral-400 hover:text-navy transition-colors" data-sd-id="134"><iconify-icon icon="lucide:eye" class="text-lg"></iconify-icon></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-neutral-50/50 transition-all cursor-pointer" data-sd-id="135">
+                                        <td class="font-mono text-[13px] text-blue-600 font-semibold" data-sd-id="136">INV-2025-076</td>
+                                        <td data-sd-id="137">
+                                            <div class="flex items-center gap-3" data-sd-id="138">
+                                                <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 font-bold text-[11px]" data-sd-id="139">LD</div>
+                                                <span class="font-semibold text-navy" data-sd-id="140">Lucid Digital</span>
+                                            </div>
+                                        </td>
+                                        <td class="font-semibold" data-sd-id="141">$8,200.00</td>
+                                        <td class="text-neutral-500" data-sd-id="142">Dec 28, 2025</td>
+                                        <td data-sd-id="143"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider badge-pending" data-sd-id="144">Issued</span></td>
+                                        <td class="text-right" data-sd-id="145">
+                                            <button class="text-neutral-400 hover:text-navy transition-colors" data-sd-id="146"><iconify-icon icon="lucide:mail" class="text-lg"></iconify-icon></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Revenue Trends -->
+                    <div class="grid grid-cols-2 gap-6" data-sd-id="147">
+                        <!-- Revenue Trend Chart -->
+                        <div class="bg-white border border-neutral-200 rounded-[32px] p-6 shadow-sm" data-sd-id="148">
+                            <h3 class="text-heading-brand text-navy mb-6 flex items-center justify-between" data-sd-id="149">
+                                Revenue Trend
+                                <span class="text-[10px] text-neutral-400 font-bold uppercase tracking-widest italic" data-sd-id="150">Last 6 Months</span>
+                            </h3>
+                            <div class="flex items-end justify-between h-40 gap-3 px-2" data-sd-id="151">
+                                <div class="flex-1 bg-neutral-50 rounded-lg relative group overflow-hidden h-[40%]" data-sd-id="152">
+                                    <div class="bar-grow absolute bottom-0 left-0 right-0 bg-blue-200 group-hover:bg-blue-300" style="height: 100%" data-sd-id="153"></div>
+                                </div>
+                                <div class="flex-1 bg-neutral-50 rounded-lg relative group overflow-hidden h-[60%]" data-sd-id="154">
+                                    <div class="bar-grow absolute bottom-0 left-0 right-0 bg-blue-300 group-hover:bg-blue-400" style="height: 100%" data-sd-id="155"></div>
+                                </div>
+                                <div class="flex-1 bg-neutral-50 rounded-lg relative group overflow-hidden h-[55%]" data-sd-id="156">
+                                    <div class="bar-grow absolute bottom-0 left-0 right-0 bg-blue-400 group-hover:bg-blue-500" style="height: 100%" data-sd-id="157"></div>
+                                </div>
+                                <div class="flex-1 bg-neutral-50 rounded-lg relative group overflow-hidden h-[80%]" data-sd-id="158">
+                                    <div class="bar-grow absolute bottom-0 left-0 right-0 bg-blue-500 group-hover:bg-blue-600" style="height: 100%" data-sd-id="159"></div>
+                                </div>
+                                <div class="flex-1 bg-neutral-50 rounded-lg relative group overflow-hidden h-[75%]" data-sd-id="160">
+                                    <div class="bar-grow absolute bottom-0 left-0 right-0 bg-blue-600 group-hover:bg-blue-700" style="height: 100%" data-sd-id="161"></div>
+                                </div>
+                                <div class="flex-1 bg-neutral-50 rounded-lg relative group overflow-hidden h-[95%]" data-sd-id="162">
+                                    <div class="bar-grow absolute bottom-0 left-0 right-0 bg-gradient-blue" style="height: 100%" data-sd-id="163"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between mt-4 text-[10px] font-bold text-neutral-400 uppercase tracking-widest px-1" data-sd-id="164">
+                                <span data-sd-id="165">Jul</span><span data-sd-id="166">Aug</span><span data-sd-id="167">Sep</span><span data-sd-id="168">Oct</span><span data-sd-id="169">Nov</span><span class="text-blue-600" data-sd-id="170">Dec</span>
+                            </div>
+                        </div>
+
+                        <!-- Collection Rate Trend -->
+                        <div class="bg-white border border-neutral-200 rounded-[32px] p-6 shadow-sm flex flex-col justify-between" data-sd-id="171">
+                            <h3 class="text-heading-brand text-navy mb-4" data-sd-id="172">Collection Trend</h3>
+                            <div class="flex-1 flex flex-col justify-center space-y-6" data-sd-id="173">
+                                <div data-sd-id="174">
+                                    <div class="flex justify-between text-[11px] font-bold mb-2" data-sd-id="175">
+                                        <span class="text-neutral-500 uppercase" data-sd-id="176">Avg. Collection Time</span>
+                                        <span class="text-green-600" data-sd-id="177">18.4 Days</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden" data-sd-id="178">
+                                        <div class="h-full bg-green-500 rounded-full" style="width: 78%" data-sd-id="179"></div>
+                                    </div>
+                                </div>
+                                <div data-sd-id="180">
+                                    <div class="flex justify-between text-[11px] font-bold mb-2" data-sd-id="181">
+                                        <span class="text-neutral-500 uppercase" data-sd-id="182">Collection Efficacy</span>
+                                        <span class="text-blue-600" data-sd-id="183">92.4%</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden" data-sd-id="184">
+                                        <div class="h-full bg-gradient-blue rounded-full" style="width: 92%" data-sd-id="185"></div>
+                                    </div>
+                                </div>
+                                <div data-sd-id="186">
+                                    <div class="flex justify-between text-[11px] font-bold mb-2" data-sd-id="187">
+                                        <span class="text-neutral-500 uppercase" data-sd-id="188">Debtor Turnover</span>
+                                        <span class="text-amber-600" data-sd-id="189">4.2x</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden" data-sd-id="190">
+                                        <div class="h-full bg-amber-500 rounded-full" style="width: 65%" data-sd-id="191"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Financial Operations Tools -->
+                <div class="lg:col-span-4 space-y-6" data-sd-id="192">
+                    
+                    <!-- Quick Payment Entry -->
+                    <div class="bg-[#1A1F3A] p-8 rounded-[32px] text-white shadow-xl relative overflow-hidden group" data-sd-id="193">
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all" data-sd-id="194"></div>
+                        <h3 class="text-heading-brand mb-6 flex items-center gap-2" data-sd-id="195">
+                            <iconify-icon icon="lucide:plus-circle" class="text-blue-400"></iconify-icon>
+                            Record Payment
+                        </h3>
+                        <div class="space-y-4 relative z-10" data-sd-id="196">
+                            <div class="space-y-2" data-sd-id="197">
+                                <label class="text-[10px] font-bold text-white/40 uppercase tracking-widest" data-sd-id="198">Client / Project</label>
+                                <select class="w-full h-11 bg-white/10 border border-white/10 rounded-xl px-4 text-[14px] outline-none focus:border-blue-400/50 transition-all text-white" data-sd-id="199">
+                                    <option class="text-navy" data-sd-id="200">Apex Systems (CRM-204)</option>
+                                    <option class="text-navy" data-sd-id="201">NexGen Ventures (WEB-102)</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4" data-sd-id="202">
+                                <div class="space-y-2" data-sd-id="203">
+                                    <label class="text-[10px] font-bold text-white/40 uppercase tracking-widest" data-sd-id="204">Amount ($)</label>
+                                    <input type="text" placeholder="0.00" class="w-full h-11 bg-white/10 border border-white/10 rounded-xl px-4 text-[14px] outline-none focus:border-blue-400/50 transition-all placeholder:text-white/20" data-sd-id="205">
+                                </div>
+                                <div class="space-y-2" data-sd-id="206">
+                                    <label class="text-[10px] font-bold text-white/40 uppercase tracking-widest" data-sd-id="207">Method</label>
+                                    <select class="w-full h-11 bg-white/10 border border-white/10 rounded-xl px-4 text-[14px] outline-none focus:border-blue-400/50 transition-all" data-sd-id="208">
+                                        <option class="text-navy" data-sd-id="209">Bank Wire</option>
+                                        <option class="text-navy" data-sd-id="210">Stripe</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="w-full h-12 bg-blue-600 rounded-xl font-bold text-[14px] shadow-lg shadow-blue-500/10 hover:bg-blue-500 transition-all mt-4" data-sd-id="211">Confirm Entry</button>
+                        </div>
+                    </div>
+
+                    <!-- Aging Analysis Card -->
+                    <div class="bg-white border border-neutral-200 rounded-[32px] p-8 shadow-sm" data-sd-id="212">
+                        <h3 class="text-heading-brand text-navy mb-6" data-sd-id="213">Aging Analysis</h3>
+                        <div class="space-y-6" data-sd-id="214">
+                            <div class="flex items-center gap-4" data-sd-id="215">
+                                <div class="w-2 h-10 bg-green-500 rounded-full" data-sd-id="216"></div>
+                                <div class="flex-1" data-sd-id="217">
+                                    <div class="flex justify-between mb-1" data-sd-id="218">
+                                        <span class="text-[13px] font-semibold" data-sd-id="219">Current</span>
+                                        <span class="text-[13px] font-bold" data-sd-id="220">$214,000</span>
+                                    </div>
+                                    <div class="h-1 w-full bg-neutral-100 rounded-full" data-sd-id="221">
+                                        <div class="h-full bg-green-500 rounded-full" style="width: 63%" data-sd-id="222"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4" data-sd-id="223">
+                                <div class="w-2 h-10 bg-blue-500 rounded-full" data-sd-id="224"></div>
+                                <div class="flex-1" data-sd-id="225">
+                                    <div class="flex justify-between mb-1" data-sd-id="226">
+                                        <span class="text-[13px] font-semibold" data-sd-id="227">30-60 Days</span>
+                                        <span class="text-[13px] font-bold" data-sd-id="228">$84,500</span>
+                                    </div>
+                                    <div class="h-1 w-full bg-neutral-100 rounded-full" data-sd-id="229">
+                                        <div class="h-full bg-blue-500 rounded-full" style="width: 25%" data-sd-id="230"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4" data-sd-id="231">
+                                <div class="w-2 h-10 bg-amber-500 rounded-full" data-sd-id="232"></div>
+                                <div class="flex-1" data-sd-id="233">
+                                    <div class="flex justify-between mb-1" data-sd-id="234">
+                                        <span class="text-[13px] font-semibold" data-sd-id="235">60-90 Days</span>
+                                        <span class="text-[13px] font-bold" data-sd-id="236">$32,000</span>
+                                    </div>
+                                    <div class="h-1 w-full bg-neutral-100 rounded-full" data-sd-id="237">
+                                        <div class="h-full bg-amber-500 rounded-full" style="width: 9%" data-sd-id="238"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4" data-sd-id="239">
+                                <div class="w-2 h-10 bg-red-500 rounded-full" data-sd-id="240"></div>
+                                <div class="flex-1" data-sd-id="241">
+                                    <div class="flex justify-between mb-1 text-red-600" data-sd-id="242">
+                                        <span class="text-[13px] font-bold italic" data-sd-id="243">90+ Days</span>
+                                        <span class="text-[13px] font-bold" data-sd-id="244">$9,500</span>
+                                    </div>
+                                    <div class="h-1 w-full bg-neutral-100 rounded-full" data-sd-id="245">
+                                        <div class="h-full bg-red-500 rounded-full" style="width: 3%" data-sd-id="246"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Receipt Preview / Recent Payment -->
+                    <div class="bg-neutral-50 border border-neutral-200 rounded-[32px] p-6 shadow-inner relative overflow-hidden" data-sd-id="247">
+                        <div class="absolute -right-10 top-0 w-24 h-full bg-white/40 -skew-x-12" data-sd-id="248"></div>
+                        <h3 class="text-label-caps text-neutral-400 mb-4 flex items-center justify-between" data-sd-id="249">
+                            Last Generated Receipt
+                            <button class="text-blue-600" data-sd-id="250"><iconify-icon icon="lucide:download"></iconify-icon></button>
+                        </h3>
+                        <div class="bg-white p-5 rounded-2xl border border-neutral-200 text-[12px] space-y-4 shadow-sm" data-sd-id="251">
+                            <div class="flex justify-between border-b border-neutral-100 pb-2" data-sd-id="252">
+                                <span class="font-bold" data-sd-id="253">REC-2025-042</span>
+                                <span class="text-neutral-400" data-sd-id="254">Dec 14, 2025</span>
+                            </div>
+                            <div data-sd-id="255">
+                                <p class="text-[10px] text-neutral-400 uppercase tracking-tighter" data-sd-id="256">Amount Received</p>
+                                <p class="text-[18px] font-bold text-navy" data-sd-id="257">$24,500.00</p>
+                                <p class="text-[10px] text-neutral-400 mt-1 italic italic" data-sd-id="258">Twenty-four thousand five hundred dollars only</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-[10px]" data-sd-id="259">
+                                <div data-sd-id="260">
+                                    <p class="text-neutral-400 uppercase font-bold" data-sd-id="261">From</p>
+                                    <p class="font-bold" data-sd-id="262">Apex Systems</p>
+                                </div>
+                                <div data-sd-id="263">
+                                    <p class="text-neutral-400 uppercase font-bold" data-sd-id="264">Method</p>
+                                    <p class="font-bold" data-sd-id="265">Bank Wire (Ref: X990)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- System Footer -->
+        <footer class="mt-8 px-8 py-6 border-t border-neutral-100 text-neutral-400 flex items-center justify-between" data-sd-id="266">
+            <div class="flex items-center gap-6" data-sd-id="267">
+                <div class="flex items-center gap-2" data-sd-id="268">
+                    <iconify-icon icon="lucide:shield-check" class="text-blue-600"></iconify-icon>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" data-sd-id="269">TLS 1.3 Encryption Active</span>
+                </div>
+                <div class="flex items-center gap-2" data-sd-id="270">
+                    <iconify-icon icon="lucide:lock-keyhole" class="text-neutral-300"></iconify-icon>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" data-sd-id="271">Financial Ops Clearance Level 3</span>
+                </div>
+            </div>
+            <p class="text-[10px] font-medium tracking-widest uppercase" data-sd-id="272">ZEM Labs v4.2.0-Accounts • © 2025</p>
+        </footer>
+    </main>
+</div>
+
+<!-- Quick Action Floating Button -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-navy text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50" data-sd-id="273">
+    <iconify-icon icon="lucide:plus" class="text-2xl"></iconify-icon>
+</button>
+
+<script>
+    // Smooth interaction for Sidebar items
+    const navItems = document.querySelectorAll('nav a');
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            // e.preventDefault();
+            navItems.forEach(i => i.classList.remove('sidebar-active'));
+            item.classList.add('sidebar-active');
+        });
+    });
+
+    // Simple Theme Toggle Simulation
+    const themeBtn = document.getElementById('theme-switch');
+    themeBtn.addEventListener('click', () => {
+        const icon = themeBtn.querySelector('iconify-icon');
+        if(icon.getAttribute('icon') === 'lucide:sun-medium') {
+            icon.setAttribute('icon', 'lucide:moon');
+            // Simplified toggle visual
+            document.querySelector('main').classList.add('brightness-90');
+        } else {
+            icon.setAttribute('icon', 'lucide:sun-medium');
+            document.querySelector('main').classList.remove('brightness-90');
+        }
+    });
+
+    // Tabular numerals for financial elements
+    document.querySelectorAll('.text-kpi-value, td.font-semibold, .font-bold').forEach(el => {
+        el.style.fontVariantNumeric = 'tabular-nums';
+    });
+</script>
+
+
+</body></html>

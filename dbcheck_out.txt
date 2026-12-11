@@ -1,0 +1,100 @@
+﻿COMPANY rows: NONE (null)
+ORG rows: {"id":"cmspr7ysr0000wga8kgioalri","name":"ZEM Labs","legalName":"ZEM Labs","email":"connect@zemlabs.in","phone":"+91 90000 11111","gstin":"Not applicable / not registered","address":null,"logoPath":"public/zemlabs-logo.jpeg"}
+ALL QUOTATIONS: [{"number":"ZEM-QTN-2026-0003","status":"CANCELLED","subtotalPaise":0,"totalPaise":0,"quotationDate":"2026-08-13T09:38:31.273Z","clientId":"cmsr94rvy0005wg6cy8nwytdm"},{"number":"ZEM-QTN-2026-0004","status":"APPROVED","subtotalPaise":120000,"totalPaise":120000,"quotationDate":"2026-08-13T11:37:37.474Z","clientId":"cmsr94rvy0005wg6cy8nwytdm"},{"number":"ZEM-QTN-2026-0005","status":"CANCELLED","subtotalPaise":120000,"totalPaise":120000,"quotationDate":"2026-08-13T12:14:36.379Z","clientId":"cmsr94rvy0005wg6cy8nwytdm"}]
+QTN ZEM-QTN-2026-0002 NOT FOUND
+ALL INVOICES: [{"number":"ZEM-INV-2026-0003","status":"CANCELLED","grandTotalPaise":17000000,"dueDate":null,"invoiceDate":"2026-08-13T09:44:46.605Z"},{"number":"ZEM-INV-2026-0004","status":"SUBMITTED","grandTotalPaise":120000,"dueDate":null,"invoiceDate":"2026-08-13T11:41:03.308Z"},{"number":"ZEM-INV-2026-0005","status":"SUBMITTED","grandTotalPaise":120000,"dueDate":null,"invoiceDate":"2026-08-13T11:50:02.744Z"},{"number":"ZEM-INV-2026-0006","status":"CANCELLED","grandTotalPaise":120000,"dueDate":null,"invoiceDate":"2026-08-13T12:15:28.212Z"}]
+INV: {
+ "id": "cmsrghptm0003wgroayo5p9k0",
+ "dueDate": null,
+ "invoiceDate": "2026-08-13T11:50:02.744Z",
+ "milestoneName": null,
+ "status": "SUBMITTED",
+ "subtotalPaise": 120000,
+ "discountPaise": 0,
+ "taxPaise": 0,
+ "grandTotalPaise": 120000,
+ "quotationId": null,
+ "agreementId": null
+}
+INV items rows: [{"id":"cmsrghptx0004wgroix90wi5x","invoiceId":"cmsrghptm0003wgroayo5p9k0","description":"brand & logo design ","quantity":1,"ratePaise":120000,"amountPaise":120000,"sort":0}]
+INV paymentDetails JSON: {"accountName":"","bankName":"","accountNumber":"","ifsc":"","upi":""}
+INV project services: [{"description":"brand & logo design ","qty":1,"rate":120000,"amount":120000}]
+INV client: {"legalName":"Naveen Kumar","companyName":"NK Fin Tax Solution","contactName":"Justdial Nivedita ","email":"snaveenvvs@gmail.com","phone":"+91 9663568860","gstin":"","address":"Bangalore karnataka "}
+ALL RECEIPTS: [{"number":"ZEM-REC-2026-0001"},{"number":"ZEM-REC-2026-0002"}]
+REC ZEM-REC-2026-0003 NOT FOUND
+REC ZEM-REC-2026-0004 NOT FOUND
+node : ERR 
+At line:1 char:1
++ node "C:\Users\chara\AppData\Local\Temp\opencode\dbcheck.js" 2>&1 | O ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERR :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Invalid `p.project.findMany()` invocation in
+C:\Users\chara\AppData\Local\Temp\opencode\dbcheck.js:42:33
+
+  39   console.log("REC " + num + " payable-to/from:", JSON.stringify(rec.client ? { legalName: rec.client.legalName, 
+companyName: rec.client.companyName, contactName: rec.client.contactName } : null));
+  40 }
+  41 
+ΓåÆ 42 const projs = await p.project.findMany({
+       where: {
+         quotationId: {
+         ~~~~~~~~~~~
+           not: null
+         },
+     ?   AND?: ProjectWhereInput | ProjectWhereInput[],
+     ?   OR?: ProjectWhereInput[],
+     ?   NOT?: ProjectWhereInput | ProjectWhereInput[],
+     ?   id?: StringFilter | String,
+     ?   clientId?: StringFilter | String,
+     ?   name?: StringFilter | String,
+     ?   status?: StringFilter | String,
+     ?   objective?: StringNullableFilter | String | Null,
+     ?   deliverables?: StringNullableFilter | String | Null,
+     ?   featuresIncluded?: StringNullableFilter | String | Null,
+     ?   featuresExcluded?: StringNullableFilter | String | Null,
+     ?   technology?: StringNullableFilter | String | Null,
+     ?   clientDependencies?: StringNullableFilter | String | Null,
+     ?   milestones?: StringNullableFilter | String | Null,
+     ?   acceptanceCriteria?: StringNullableFilter | String | Null,
+     ?   revisionAllowance?: StringNullableFilter | String | Null,
+     ?   supportPeriod?: StringNullableFilter | String | Null,
+     ?   ipOwnership?: StringNullableFilter | String | Null,
+     ?   thirdPartyCosts?: StringNullableFilter | String | Null,
+     ?   paymentSchedule?: StringNullableFilter | String | Null,
+     ?   cancellationTerms?: StringNullableFilter | String | Null,
+     ?   specialTerms?: StringNullableFilter | String | Null,
+     ?   sowRef?: StringNullableFilter | String | Null,
+     ?   createdBy?: StringNullableFilter | String | Null,
+     ?   version?: IntFilter | Int,
+     ?   createdAt?: DateTimeFilter | DateTime,
+     ?   updatedAt?: DateTimeFilter | DateTime,
+     ?   client?: ClientScalarRelationFilter | ClientWhereInput,
+     ?   services?: ProjectServiceListRelationFilter,
+     ?   quotations?: QuotationListRelationFilter,
+     ?   agreements?: AgreementListRelationFilter,
+     ?   invoices?: InvoiceListRelationFilter,
+     ?   payments?: PaymentListRelationFilter,
+     ?   receipts?: ReceiptListRelationFilter,
+     ?   sows?: SowListRelationFilter
+       },
+       select: {
+         name: true,
+         quotation: {
+           select: {
+             number: true
+           }
+         },
+         services: {
+           select: {
+             description: true,
+             quantity: true,
+             ratePaise: true,
+             amountPaise: true
+           }
+         }
+       }
+     })
+
+Unknown argument `quotationId`. Did you mean `quotations`? Available options are marked with ?.

@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clients | ZEM Labs Internal Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --color-success: #10B981;
+            --color-neutral-50: #F5F7F9;
+            --color-neutral-100: #EFF1F3;
+            --color-neutral-200: #E2E4E6;
+            --color-neutral-400: #9BA0A6;
+            --color-neutral-600: #4E525A;
+            --color-neutral-900: #0D0F14;
+            --sidebar-width: 280px;
+            --header-height: 67px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--color-neutral-900);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .zem-gradient {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+        }
+
+        .sidebar-active {
+            background-color: white;
+            color: var(--color-navy);
+            box-shadow: 0 2px 5px rgba(13,15,20,.08);
+            border-radius: 12px;
+        }
+
+        .sidebar-active iconify-icon {
+            color: var(--color-blue);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .table-row-hover:hover {
+            background-color: var(--color-neutral-50);
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .badge-active {
+            background-color: #E2F4E6;
+            color: #147A3A;
+        }
+
+        .badge-inactive {
+            background-color: #F3F4F6;
+            color: #6B7280;
+        }
+
+        .btn-shadow {
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+        }
+
+        .pagination-active {
+            background-color: var(--color-blue);
+            color: white;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+
+    <!-- Sidebar Navigation (280px) -->
+    <aside class="w-[280px] bg-[#1A1F3A] flex flex-col fixed h-screen z-50 text-white/70 overflow-y-auto no-scrollbar" data-sd-id="1">
+        <div class="p-8" data-sd-id="2">
+            <div class="flex items-center gap-3 mb-10" data-sd-id="3">
+                <div class="w-10 h-10 bg-white rounded-[12px] flex items-center justify-center p-2 shadow-lg" data-sd-id="4">
+                    <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs" class="w-full h-full object-contain" data-sd-id="5">
+                </div>
+                <div data-sd-id="6">
+                    <h2 class="text-white font-bold text-lg tracking-tight" data-sd-id="7">ZEM Labs</h2>
+                    <p class="text-blue-400 text-[10px] uppercase font-bold tracking-[0.2em]" data-sd-id="8">Internal</p>
+                </div>
+            </div>
+
+            <nav class="space-y-1" data-sd-id="9">
+                <a href="#" id="nav-dashboard" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="10">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="11">Dashboard</span>
+                </a>
+                <a href="#" id="nav-clients" class="sidebar-active flex items-center gap-3 px-4 py-3 font-semibold" data-sd-id="12">
+                    <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+                    <span class="text-sm" data-sd-id="13">Clients</span>
+                </a>
+                <a href="#" id="nav-projects" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="14">
+                    <iconify-icon icon="lucide:briefcase" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="15">Projects</span>
+                </a>
+                <a href="#" id="nav-services" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="16">
+                    <iconify-icon icon="lucide:layers" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="17">Services</span>
+                </a>
+                <a href="#" id="nav-docs" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="18">
+                    <iconify-icon icon="lucide:file-text" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="19">Documents</span>
+                </a>
+                <a href="#" id="nav-payments" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="20">
+                    <iconify-icon icon="lucide:credit-card" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="21">Payments</span>
+                </a>
+                <a href="#" id="nav-analytics" class="flex items-center gap-3 px-4 py-3 hover:text-white hover:bg-white/5 rounded-xl transition-all" data-sd-id="22">
+                    <iconify-icon icon="lucide:bar-chart-3" class="text-xl"></iconify-icon>
+                    <span class="text-sm font-medium" data-sd-id="23">Analytics</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="mt-auto p-6 border-t border-white/5" data-sd-id="24">
+            <div class="flex items-center gap-3" data-sd-id="25">
+                <div class="w-9 h-9 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold border border-blue-400/20" data-sd-id="26">JS</div>
+                <div class="flex-1 min-w-0" data-sd-id="27">
+                    <p class="text-white text-xs font-semibold truncate" data-sd-id="28">Jameson S.</p>
+                    <p class="text-white/40 text-[10px] uppercase tracking-tighter" data-sd-id="29">Administrator</p>
+                </div>
+                <iconify-icon icon="lucide:log-out" class="text-white/40 hover:text-white transition-colors cursor-pointer"></iconify-icon>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-[280px] flex-1 flex flex-col h-screen overflow-hidden" data-sd-id="30">
+        
+        <!-- Sticky Header (67px) -->
+        <header class="h-[67px] border-b border-neutral-100 px-8 flex items-center justify-between shrink-0 bg-white sticky top-0 z-40" data-sd-id="31">
+            <div class="flex items-center gap-4" data-sd-id="32">
+                <h1 class="text-[20px] font-bold text-[#1A1F3A] tracking-tight" data-sd-id="33">Clients</h1>
+                <div class="h-4 w-px bg-neutral-200" data-sd-id="34"></div>
+                <div class="relative w-[320px] group" data-sd-id="35">
+                    <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 group-focus-within:text-blue-600 transition-colors"></iconify-icon>
+                    <input type="text" placeholder="Search clients, contacts or emails..." class="w-full h-10 bg-neutral-50 border border-neutral-200 rounded-xl pl-10 pr-4 text-sm outline-none focus:ring-4 focus:ring-blue-500/5 focus:border-blue-500 transition-all" data-sd-id="36">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4" data-sd-id="37">
+                <button id="add-client-btn" class="h-10 px-6 zem-gradient text-white rounded-xl text-sm font-semibold btn-shadow hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2" data-sd-id="38">
+                    <iconify-icon icon="lucide:plus"></iconify-icon>
+                    Add Client
+                </button>
+                <div class="h-6 w-px bg-neutral-200" data-sd-id="39"></div>
+                <button id="header-bell" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-neutral-50 text-neutral-500 transition-colors" data-sd-id="40">
+                    <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="flex-1 overflow-y-auto no-scrollbar bg-white" data-sd-id="41">
+            
+            <!-- Filters Section -->
+            <div class="px-8 py-6 border-b border-neutral-100 flex flex-wrap items-center justify-between gap-4" data-sd-id="42">
+                <div class="flex items-center gap-3" data-sd-id="43">
+                    <div class="flex items-center gap-2" data-sd-id="44">
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-sd-id="45">Status:</span>
+                        <select class="h-9 px-3 border border-neutral-200 rounded-lg text-sm bg-white outline-none focus:border-blue-500 transition-all" data-sd-id="46">
+                            <option data-sd-id="47">All Clients</option>
+                            <option data-sd-id="48">Active</option>
+                            <option data-sd-id="49">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2" data-sd-id="50">
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest" data-sd-id="51">Date Range:</span>
+                        <div class="h-9 px-3 border border-neutral-200 rounded-lg text-sm bg-white flex items-center gap-2 text-gray-600 cursor-pointer hover:bg-neutral-50 transition-all" data-sd-id="52">
+                            <iconify-icon icon="lucide:calendar" class="text-neutral-400"></iconify-icon>
+                            <span data-sd-id="53">Last 30 Days</span>
+                            <iconify-icon icon="lucide:chevron-down" class="text-[12px]"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2" data-sd-id="54">
+                    <button class="h-9 px-3 border border-neutral-200 rounded-lg text-sm bg-white hover:bg-neutral-50 transition-all flex items-center gap-2" data-sd-id="55">
+                        <iconify-icon icon="lucide:filter" class="text-neutral-400"></iconify-icon>
+                        Advanced
+                    </button>
+                    <button class="h-9 px-3 border border-neutral-200 rounded-lg text-sm bg-white hover:bg-neutral-50 transition-all flex items-center gap-2" data-sd-id="56">
+                        <iconify-icon icon="lucide:download" class="text-neutral-400"></iconify-icon>
+                        Export
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="px-8 pb-20" data-sd-id="57">
+                <table class="w-full text-left border-collapse" data-sd-id="58">
+                    <thead data-sd-id="59">
+                        <tr class="text-[11px] font-bold text-gray-400 uppercase tracking-[0.08em] border-b border-neutral-100" data-sd-id="60">
+                            <th class="py-5 pr-4 w-8" data-sd-id="61"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="62"></th>
+                            <th class="py-5 pr-4" data-sd-id="63">Client Name</th>
+                            <th class="py-5 pr-4" data-sd-id="64">Contact Person</th>
+                            <th class="py-5 pr-4" data-sd-id="65">Status</th>
+                            <th class="py-5 pr-4" data-sd-id="66">Project Count</th>
+                            <th class="py-5 pr-4" data-sd-id="67">Last Interaction</th>
+                            <th class="py-5 text-right" data-sd-id="68">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-50" data-sd-id="69">
+                        <!-- Client Row 1 -->
+                        <tr class="table-row-hover group" data-sd-id="70">
+                            <td class="py-4 pr-4" data-sd-id="71"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="72"></td>
+                            <td class="py-4 pr-4" data-sd-id="73">
+                                <div class="flex items-center gap-3" data-sd-id="74">
+                                    <div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-navy text-xs" data-sd-id="75">AS</div>
+                                    <div data-sd-id="76">
+                                        <p class="text-sm font-bold text-navy" data-sd-id="77">Apex Systems Inc.</p>
+                                        <p class="text-[11px] text-gray-400" data-sd-id="78">Software Architecture</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="79">
+                                <p class="text-sm font-medium" data-sd-id="80">Jacob Mueller</p>
+                                <p class="text-[11px] text-gray-400" data-sd-id="81">j.mueller@apexsystems.com</p>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="82">
+                                <span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="83">Active</span>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="84">
+                                <span class="text-sm font-bold text-navy" data-sd-id="85">12</span>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="86">
+                                <p class="text-sm text-gray-600" data-sd-id="87">Oct 24, 2025</p>
+                                <p class="text-[10px] text-emerald-500 font-bold" data-sd-id="88">2 days ago</p>
+                            </td>
+                            <td class="py-4 text-right" data-sd-id="89">
+                                <div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="90">
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-blue-600 transition-all" data-sd-id="91"><iconify-icon icon="lucide:eye"></iconify-icon></button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-blue-600 transition-all" data-sd-id="92"><iconify-icon icon="lucide:edit-3"></iconify-icon></button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-red-500 transition-all" data-sd-id="93"><iconify-icon icon="lucide:archive"></iconify-icon></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Client Row 2 -->
+                        <tr class="table-row-hover group" data-sd-id="94">
+                            <td class="py-4 pr-4" data-sd-id="95"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="96"></td>
+                            <td class="py-4 pr-4" data-sd-id="97">
+                                <div class="flex items-center gap-3" data-sd-id="98">
+                                    <div class="w-9 h-9 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-xs border border-blue-100" data-sd-id="99">LL</div>
+                                    <div data-sd-id="100">
+                                        <p class="text-sm font-bold text-navy" data-sd-id="101">Lunar Logistics Ltd.</p>
+                                        <p class="text-[11px] text-gray-400" data-sd-id="102">Supply Chain Tech</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="103">
+                                <p class="text-sm font-medium" data-sd-id="104">Sarah Chen</p>
+                                <p class="text-[11px] text-gray-400" data-sd-id="105">schen@lunarlogistics.io</p>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="106">
+                                <span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="107">Active</span>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="108">
+                                <span class="text-sm font-bold text-navy" data-sd-id="109">8</span>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="110">
+                                <p class="text-sm text-gray-600" data-sd-id="111">Oct 26, 2025</p>
+                                <p class="text-[10px] text-emerald-500 font-bold" data-sd-id="112">Today</p>
+                            </td>
+                            <td class="py-4 text-right" data-sd-id="113">
+                                <div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="114">
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-blue-600 transition-all" data-sd-id="115"><iconify-icon icon="lucide:eye"></iconify-icon></button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-blue-600 transition-all" data-sd-id="116"><iconify-icon icon="lucide:edit-3"></iconify-icon></button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-red-500 transition-all" data-sd-id="117"><iconify-icon icon="lucide:archive"></iconify-icon></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Client Row 3 -->
+                        <tr class="table-row-hover group" data-sd-id="118">
+                            <td class="py-4 pr-4" data-sd-id="119"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="120"></td>
+                            <td class="py-4 pr-4" data-sd-id="121">
+                                <div class="flex items-center gap-3" data-sd-id="122">
+                                    <div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-navy text-xs" data-sd-id="123">GF</div>
+                                    <div data-sd-id="124">
+                                        <p class="text-sm font-bold text-navy" data-sd-id="125">Global Fintech Partners</p>
+                                        <p class="text-[11px] text-gray-400" data-sd-id="126">Banking Solutions</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="127">
+                                <p class="text-sm font-medium" data-sd-id="128">Marcus Vane</p>
+                                <p class="text-[11px] text-gray-400" data-sd-id="129">mvane@globalfintech.com</p>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="130">
+                                <span class="badge-inactive px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="131">Inactive</span>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="132">
+                                <span class="text-sm font-bold text-navy" data-sd-id="133">3</span>
+                            </td>
+                            <td class="py-4 pr-4" data-sd-id="134">
+                                <p class="text-sm text-gray-600" data-sd-id="135">Sep 12, 2025</p>
+                                <p class="text-[10px] text-gray-400 font-bold" data-sd-id="136">44 days ago</p>
+                            </td>
+                            <td class="py-4 text-right" data-sd-id="137">
+                                <div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="138">
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-blue-600 transition-all" data-sd-id="139"><iconify-icon icon="lucide:eye"></iconify-icon></button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-blue-600 transition-all" data-sd-id="140"><iconify-icon icon="lucide:edit-3"></iconify-icon></button>
+                                    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white hover:shadow-sm text-neutral-400 hover:text-red-500 transition-all" data-sd-id="141"><iconify-icon icon="lucide:archive"></iconify-icon></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Simplified Repeat for row demo -->
+                        <tr class="table-row-hover group" data-sd-id="142"><td class="py-4 pr-4" data-sd-id="143"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="144"></td><td class="py-4 pr-4" data-sd-id="145"><div class="flex items-center gap-3" data-sd-id="146"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="147">NL</div><div data-sd-id="148"><p class="text-sm font-bold text-navy" data-sd-id="149">NexGen Labs</p><p class="text-[11px] text-gray-400" data-sd-id="150">R&amp;D Data</p></div></div></td><td class="py-4 pr-4" data-sd-id="151"><p class="text-sm font-medium" data-sd-id="152">Emily Watson</p><p class="text-[11px] text-gray-400" data-sd-id="153">ewatson@nexgen.io</p></td><td class="py-4 pr-4" data-sd-id="154"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="155">Active</span></td><td class="py-4 pr-4" data-sd-id="156"><span class="text-sm font-bold text-navy" data-sd-id="157">19</span></td><td class="py-4 pr-4" data-sd-id="158"><p class="text-sm text-gray-600" data-sd-id="159">Oct 20, 2025</p></td><td class="py-4 text-right" data-sd-id="160"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="161"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="162"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="163"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="164"><td class="py-4 pr-4" data-sd-id="165"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="166"></td><td class="py-4 pr-4" data-sd-id="167"><div class="flex items-center gap-3" data-sd-id="168"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="169">BT</div><div data-sd-id="170"><p class="text-sm font-bold text-navy" data-sd-id="171">Blue Tide Maritime</p><p class="text-[11px] text-gray-400" data-sd-id="172">Logistics</p></div></div></td><td class="py-4 pr-4" data-sd-id="173"><p class="text-sm font-medium" data-sd-id="174">David Miller</p><p class="text-[11px] text-gray-400" data-sd-id="175">dmiller@bluetide.com</p></td><td class="py-4 pr-4" data-sd-id="176"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="177">Active</span></td><td class="py-4 pr-4" data-sd-id="178"><span class="text-sm font-bold text-navy" data-sd-id="179">5</span></td><td class="py-4 pr-4" data-sd-id="180"><p class="text-sm text-gray-600" data-sd-id="181">Oct 15, 2025</p></td><td class="py-4 text-right" data-sd-id="182"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="183"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="184"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="185"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="186"><td class="py-4 pr-4" data-sd-id="187"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="188"></td><td class="py-4 pr-4" data-sd-id="189"><div class="flex items-center gap-3" data-sd-id="190"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="191">SV</div><div data-sd-id="192"><p class="text-sm font-bold text-navy" data-sd-id="193">Sky Valley Realty</p><p class="text-[11px] text-gray-400" data-sd-id="194">Property Management</p></div></div></td><td class="py-4 pr-4" data-sd-id="195"><p class="text-sm font-medium" data-sd-id="196">Alice Sky</p><p class="text-[11px] text-gray-400" data-sd-id="197">asky@skyvalley.net</p></td><td class="py-4 pr-4" data-sd-id="198"><span class="badge-inactive px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="199">Inactive</span></td><td class="py-4 pr-4" data-sd-id="200"><span class="text-sm font-bold text-navy" data-sd-id="201">2</span></td><td class="py-4 pr-4" data-sd-id="202"><p class="text-sm text-gray-600" data-sd-id="203">Aug 30, 2025</p></td><td class="py-4 text-right" data-sd-id="204"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="205"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="206"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="207"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="208"><td class="py-4 pr-4" data-sd-id="209"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="210"></td><td class="py-4 pr-4" data-sd-id="211"><div class="flex items-center gap-3" data-sd-id="212"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="213">TP</div><div data-sd-id="214"><p class="text-sm font-bold text-navy" data-sd-id="215">Titan Projects</p><p class="text-[11px] text-gray-400" data-sd-id="216">Construction</p></div></div></td><td class="py-4 pr-4" data-sd-id="217"><p class="text-sm font-medium" data-sd-id="218">Robert Titan</p><p class="text-[11px] text-gray-400" data-sd-id="219">rtitan@titanprojects.com</p></td><td class="py-4 pr-4" data-sd-id="220"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="221">Active</span></td><td class="py-4 pr-4" data-sd-id="222"><span class="text-sm font-bold text-navy" data-sd-id="223">21</span></td><td class="py-4 pr-4" data-sd-id="224"><p class="text-sm text-gray-600" data-sd-id="225">Oct 25, 2025</p></td><td class="py-4 text-right" data-sd-id="226"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="227"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="228"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="229"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="230"><td class="py-4 pr-4" data-sd-id="231"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="232"></td><td class="py-4 pr-4" data-sd-id="233"><div class="flex items-center gap-3" data-sd-id="234"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="235">OC</div><div data-sd-id="236"><p class="text-sm font-bold text-navy" data-sd-id="237">Oceanic Commerce</p><p class="text-[11px] text-gray-400" data-sd-id="238">Retail</p></div></div></td><td class="py-4 pr-4" data-sd-id="239"><p class="text-sm font-medium" data-sd-id="240">Lydia Waters</p><p class="text-[11px] text-gray-400" data-sd-id="241">lwaters@oceanic.com</p></td><td class="py-4 pr-4" data-sd-id="242"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="243">Active</span></td><td class="py-4 pr-4" data-sd-id="244"><span class="text-sm font-bold text-navy" data-sd-id="245">7</span></td><td class="py-4 pr-4" data-sd-id="246"><p class="text-sm text-gray-600" data-sd-id="247">Oct 12, 2025</p></td><td class="py-4 text-right" data-sd-id="248"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="249"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="250"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="251"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="252"><td class="py-4 pr-4" data-sd-id="253"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="254"></td><td class="py-4 pr-4" data-sd-id="255"><div class="flex items-center gap-3" data-sd-id="256"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="257">HV</div><div data-sd-id="258"><p class="text-sm font-bold text-navy" data-sd-id="259">Hyperion Ventures</p><p class="text-[11px] text-gray-400" data-sd-id="260">Venture Capital</p></div></div></td><td class="py-4 pr-4" data-sd-id="261"><p class="text-sm font-medium" data-sd-id="262">Peter Hyper</p><p class="text-[11px] text-gray-400" data-sd-id="263">p.hyper@hyperion.vc</p></td><td class="py-4 pr-4" data-sd-id="264"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="265">Active</span></td><td class="py-4 pr-4" data-sd-id="266"><span class="text-sm font-bold text-navy" data-sd-id="267">11</span></td><td class="py-4 pr-4" data-sd-id="268"><p class="text-sm text-gray-600" data-sd-id="269">Oct 23, 2025</p></td><td class="py-4 text-right" data-sd-id="270"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="271"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="272"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="273"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="274"><td class="py-4 pr-4" data-sd-id="275"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="276"></td><td class="py-4 pr-4" data-sd-id="277"><div class="flex items-center gap-3" data-sd-id="278"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="279">ZS</div><div data-sd-id="280"><p class="text-sm font-bold text-navy" data-sd-id="281">Zenith Software</p><p class="text-[11px] text-gray-400" data-sd-id="282">ERP Solutions</p></div></div></td><td class="py-4 pr-4" data-sd-id="283"><p class="text-sm font-medium" data-sd-id="284">Oliver Zenith</p><p class="text-[11px] text-gray-400" data-sd-id="285">ozenith@zenith.tech</p></td><td class="py-4 pr-4" data-sd-id="286"><span class="badge-inactive px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="287">Inactive</span></td><td class="py-4 pr-4" data-sd-id="288"><span class="text-sm font-bold text-navy" data-sd-id="289">4</span></td><td class="py-4 pr-4" data-sd-id="290"><p class="text-sm text-gray-600" data-sd-id="291">May 19, 2025</p></td><td class="py-4 text-right" data-sd-id="292"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="293"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="294"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="295"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="296"><td class="py-4 pr-4" data-sd-id="297"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="298"></td><td class="py-4 pr-4" data-sd-id="299"><div class="flex items-center gap-3" data-sd-id="300"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="301">AV</div><div data-sd-id="302"><p class="text-sm font-bold text-navy" data-sd-id="303">Aero Vantage</p><p class="text-[11px] text-gray-400" data-sd-id="304">Aviation</p></div></div></td><td class="py-4 pr-4" data-sd-id="305"><p class="text-sm font-medium" data-sd-id="306">Mark Aero</p><p class="text-[11px] text-gray-400" data-sd-id="307">maero@aerovantage.com</p></td><td class="py-4 pr-4" data-sd-id="308"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="309">Active</span></td><td class="py-4 pr-4" data-sd-id="310"><span class="text-sm font-bold text-navy" data-sd-id="311">15</span></td><td class="py-4 pr-4" data-sd-id="312"><p class="text-sm text-gray-600" data-sd-id="313">Oct 26, 2025</p></td><td class="py-4 text-right" data-sd-id="314"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="315"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="316"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="317"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="318"><td class="py-4 pr-4" data-sd-id="319"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="320"></td><td class="py-4 pr-4" data-sd-id="321"><div class="flex items-center gap-3" data-sd-id="322"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="323">MS</div><div data-sd-id="324"><p class="text-sm font-bold text-navy" data-sd-id="325">Midnight Studios</p><p class="text-[11px] text-gray-400" data-sd-id="326">Creative Agency</p></div></div></td><td class="py-4 pr-4" data-sd-id="327"><p class="text-sm font-medium" data-sd-id="328">Jane Doe</p><p class="text-[11px] text-gray-400" data-sd-id="329">jdoe@midnight.studios</p></td><td class="py-4 pr-4" data-sd-id="330"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="331">Active</span></td><td class="py-4 pr-4" data-sd-id="332"><span class="text-sm font-bold text-navy" data-sd-id="333">2</span></td><td class="py-4 pr-4" data-sd-id="334"><p class="text-sm text-gray-600" data-sd-id="335">Oct 24, 2025</p></td><td class="py-4 text-right" data-sd-id="336"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="337"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="338"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="339"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="340"><td class="py-4 pr-4" data-sd-id="341"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="342"></td><td class="py-4 pr-4" data-sd-id="343"><div class="flex items-center gap-3" data-sd-id="344"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="345">IC</div><div data-sd-id="346"><p class="text-sm font-bold text-navy" data-sd-id="347">Ironclad Security</p><p class="text-[11px] text-gray-400" data-sd-id="348">Cybersecurity</p></div></div></td><td class="py-4 pr-4" data-sd-id="349"><p class="text-sm font-medium" data-sd-id="350">Tom Iron</p><p class="text-[11px] text-gray-400" data-sd-id="351">tiron@ironclad.com</p></td><td class="py-4 pr-4" data-sd-id="352"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="353">Active</span></td><td class="py-4 pr-4" data-sd-id="354"><span class="text-sm font-bold text-navy" data-sd-id="355">9</span></td><td class="py-4 pr-4" data-sd-id="356"><p class="text-sm text-gray-600" data-sd-id="357">Oct 21, 2025</p></td><td class="py-4 text-right" data-sd-id="358"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="359"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="360"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="361"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="362"><td class="py-4 pr-4" data-sd-id="363"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="364"></td><td class="py-4 pr-4" data-sd-id="365"><div class="flex items-center gap-3" data-sd-id="366"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="367">PF</div><div data-sd-id="368"><p class="text-sm font-bold text-navy" data-sd-id="369">Peak Finance</p><p class="text-[11px] text-gray-400" data-sd-id="370">Advisory</p></div></div></td><td class="py-4 pr-4" data-sd-id="371"><p class="text-sm font-medium" data-sd-id="372">Sarah Peak</p><p class="text-[11px] text-gray-400" data-sd-id="373">speak@peakfinance.com</p></td><td class="py-4 pr-4" data-sd-id="374"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="375">Active</span></td><td class="py-4 pr-4" data-sd-id="376"><span class="text-sm font-bold text-navy" data-sd-id="377">6</span></td><td class="py-4 pr-4" data-sd-id="378"><p class="text-sm text-gray-600" data-sd-id="379">Oct 19, 2025</p></td><td class="py-4 text-right" data-sd-id="380"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="381"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="382"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="383"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                        <tr class="table-row-hover group" data-sd-id="384"><td class="py-4 pr-4" data-sd-id="385"><input type="checkbox" class="rounded border-neutral-300" data-sd-id="386"></td><td class="py-4 pr-4" data-sd-id="387"><div class="flex items-center gap-3" data-sd-id="388"><div class="w-9 h-9 bg-neutral-100 rounded-lg flex items-center justify-center font-bold text-xs" data-sd-id="389">SV</div><div data-sd-id="390"><p class="text-sm font-bold text-navy" data-sd-id="391">Starlight Ventures</p><p class="text-[11px] text-gray-400" data-sd-id="392">Angel Investing</p></div></div></td><td class="py-4 pr-4" data-sd-id="393"><p class="text-sm font-medium" data-sd-id="394">Mike Star</p><p class="text-[11px] text-gray-400" data-sd-id="395">mstar@starlight.vc</p></td><td class="py-4 pr-4" data-sd-id="396"><span class="badge-active px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider" data-sd-id="397">Active</span></td><td class="py-4 pr-4" data-sd-id="398"><span class="text-sm font-bold text-navy" data-sd-id="399">13</span></td><td class="py-4 pr-4" data-sd-id="400"><p class="text-sm text-gray-600" data-sd-id="401">Oct 26, 2025</p></td><td class="py-4 text-right" data-sd-id="402"><div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" data-sd-id="403"><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="404"><iconify-icon icon="lucide:eye"></iconify-icon></button><button class="w-8 h-8 hover:bg-white hover:shadow-sm text-neutral-400 rounded-lg" data-sd-id="405"><iconify-icon icon="lucide:edit-3"></iconify-icon></button></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Sticky Footer Pagination (80px) -->
+        <footer class="h-20 border-t border-neutral-100 px-8 flex items-center justify-between shrink-0 bg-white sticky bottom-0 z-40" data-sd-id="406">
+            <p class="text-sm text-gray-400 font-medium" data-sd-id="407">Showing <span class="text-navy font-bold" data-sd-id="408">1-15</span> of <span class="text-navy font-bold" data-sd-id="409">247</span> results</p>
+            
+            <div class="flex items-center gap-2" data-sd-id="410">
+                <button class="w-9 h-9 flex items-center justify-center rounded-lg border border-neutral-200 text-neutral-400 hover:bg-neutral-50 transition-all" data-sd-id="411">
+                    <iconify-icon icon="lucide:chevron-left"></iconify-icon>
+                </button>
+                <button class="w-9 h-9 pagination-active flex items-center justify-center rounded-lg text-sm font-bold" data-sd-id="412">1</button>
+                <button class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold text-gray-600 hover:bg-neutral-50" data-sd-id="413">2</button>
+                <button class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold text-gray-600 hover:bg-neutral-50" data-sd-id="414">3</button>
+                <span class="text-gray-400 mx-1" data-sd-id="415">...</span>
+                <button class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold text-gray-600 hover:bg-neutral-50" data-sd-id="416">17</button>
+                <button class="w-9 h-9 flex items-center justify-center rounded-lg border border-neutral-200 text-neutral-400 hover:bg-neutral-50 transition-all" data-sd-id="417">
+                    <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Simple Interaction logic
+        document.getElementById('add-client-btn').addEventListener('click', () => {
+            alert('Opening Add Client wizard...');
+        });
+
+        // Search highlight logic simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            console.log('Filtering list by:', e.target.value);
+            // In a real app, you would trigger a list re-render or filter the DOM elements here
+        });
+
+        // Hover row effects handled by Tailwind group-hover
+    </script>
+
+</body></html>

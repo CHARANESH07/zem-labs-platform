@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Selection | ZEM Labs Wizard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --color-navy: #1A1F3A;
+            --color-blue: #0066FF;
+            --color-bright-blue: #00A8FF;
+            --color-neutral-50: #F5F7F9;
+            --color-neutral-100: #EFF1F3;
+            --color-neutral-200: #E2E4E6;
+            --color-text-primary: #1F2937;
+            --color-text-secondary: #6B7280;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--color-text-primary);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .zem-gradient {
+            background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-bright-blue) 100%);
+        }
+
+        .sidebar-active {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(13,15,20,.08);
+            color: var(--color-navy);
+            border-radius: 10px;
+        }
+
+        .step-completed {
+            background-color: var(--color-blue);
+            color: white;
+        }
+
+        .step-active {
+            border: 2px solid var(--color-blue);
+            color: var(--color-blue);
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(26, 31, 58, 0.08);
+            border-color: var(--color-blue);
+        }
+
+        .checkbox-custom:checked + label .card-inner {
+            border-color: var(--color-blue);
+            background-color: #F0F7FF;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+    <div class="flex min-h-screen overflow-hidden" data-sd-id="1">
+        
+        <!-- Sidebar Navigation (280px Fixed) -->
+        <aside class="w-[280px] bg-[#1A1F3A] flex flex-col fixed h-screen z-50 text-white/70 overflow-y-auto no-scrollbar" data-sd-id="2">
+            <div class="p-6" data-sd-id="3">
+                <!-- Brand Block -->
+                <div class="flex items-center gap-3 mb-10" data-sd-id="4">
+                    <div class="w-12 h-12 bg-white rounded-[14px] flex items-center justify-center p-2 shadow-lg" data-sd-id="5">
+                        <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/856d72ce-1916-405e-961c-786dc157be61/1786512345028-b87beba4/zemlabslogo.jpeg" alt="ZEM Labs" class="w-full h-full object-contain" data-sd-id="6">
+                    </div>
+                    <div data-sd-id="7">
+                        <h2 class="text-[16px] font-semibold text-white" data-sd-id="8">ZEM Labs</h2>
+                        <p class="text-[10px] text-white/40 font-bold uppercase tracking-[0.2em] mt-0.5" data-sd-id="9">Automations</p>
+                    </div>
+                </div>
+
+                <nav class="space-y-1" data-sd-id="10">
+                    <a href="#" id="nav-dashboard" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-all group" data-sd-id="11">
+                        <iconify-icon icon="lucide:layout-dashboard" class="text-lg"></iconify-icon>
+                        <span class="text-[14px]" data-sd-id="12">Dashboard</span>
+                    </a>
+                    <a href="#" id="nav-clients" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-all group" data-sd-id="13">
+                        <iconify-icon icon="lucide:users" class="text-lg"></iconify-icon>
+                        <span class="text-[14px]" data-sd-id="14">Clients</span>
+                    </a>
+                    <a href="#" id="nav-projects" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-all group" data-sd-id="15">
+                        <iconify-icon icon="lucide:folder-kanban" class="text-lg"></iconify-icon>
+                        <span class="text-[14px]" data-sd-id="16">Projects</span>
+                    </a>
+                    <a href="#" id="nav-wizard" class="sidebar-active flex items-center gap-3 px-3 py-2.5 text-[14px] font-medium text-[#1A1F3A]" data-sd-id="17">
+                        <iconify-icon icon="lucide:file-plus-2" class="text-lg text-[#0066FF]"></iconify-icon>
+                        Doc Wizard
+                    </a>
+                    <a href="#" id="nav-docs" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-all group" data-sd-id="18">
+                        <iconify-icon icon="lucide:file-text" class="text-lg"></iconify-icon>
+                        Documents Library
+                    </a>
+                    <a href="#" id="nav-analytics" class="flex items-center gap-3 px-3 py-2.5 hover:bg-white/5 rounded-xl transition-all group" data-sd-id="19">
+                        <iconify-icon icon="lucide:bar-chart-3" class="text-lg"></iconify-icon>
+                        Analytics
+                    </a>
+                </nav>
+            </div>
+
+            <div class="mt-auto p-6 border-t border-white/5" data-sd-id="20">
+                <div class="flex items-center gap-3" data-sd-id="21">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/10 border border-white/10 flex items-center justify-center font-bold text-blue-400" data-sd-id="22">SZ</div>
+                    <div class="flex-1 min-w-0" data-sd-id="23">
+                        <p class="text-[13px] font-semibold text-white truncate" data-sd-id="24">Stephen Z.</p>
+                        <p class="text-[11px] text-white/30 truncate" data-sd-id="25">Admin Clearance</p>
+                    </div>
+                    <iconify-icon icon="lucide:log-out" class="text-white/20 hover:text-white cursor-pointer"></iconify-icon>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace (ml-[280px]) -->
+        <main class="flex-1 ml-[280px] bg-white flex flex-col h-screen" data-sd-id="26">
+            
+            <!-- Wizard Header (67px) -->
+            <header class="h-[67px] border-b border-neutral-200 px-8 flex items-center justify-between sticky top-0 bg-white z-40" data-sd-id="27">
+                <div class="flex items-center gap-6" data-sd-id="28">
+                    <div class="flex items-center gap-3" data-sd-id="29">
+                        <iconify-icon icon="lucide:file-plus-2" class="text-blue-600 text-xl"></iconify-icon>
+                        <h1 class="text-[18px] font-semibold text-[#1A1F3A]" data-sd-id="30">Document Wizard</h1>
+                    </div>
+                    <div class="h-4 w-px bg-neutral-200" data-sd-id="31"></div>
+                    <!-- Breadcrumbs -->
+                    <nav class="flex items-center gap-2 text-[12px] font-medium text-neutral-400" data-sd-id="32">
+                        <span data-sd-id="33">Client Selection</span>
+                        <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                        <span class="text-[#1A1F3A]" data-sd-id="34">Project Selection</span>
+                        <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                        <span data-sd-id="35">Services</span>
+                        <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                        <span data-sd-id="36">Review</span>
+                        <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                        <span data-sd-id="37">Generate</span>
+                    </nav>
+                </div>
+
+                <!-- Progress Tracker Mini -->
+                <div class="flex items-center gap-4" data-sd-id="38">
+                    <span class="text-[12px] font-bold text-[#6B7280] uppercase tracking-widest" data-sd-id="39">Step 2 of 5</span>
+                    <div class="w-32 h-1.5 bg-neutral-100 rounded-full overflow-hidden" data-sd-id="40">
+                        <div class="h-full zem-gradient w-[40%]" data-sd-id="41"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Wizard Sub-Header / Status Bar -->
+            <div class="bg-[#F9FAFB] border-b border-neutral-100 px-8 py-4 flex items-center justify-between" data-sd-id="42">
+                <div class="flex items-center gap-3" data-sd-id="43">
+                    <div class="w-10 h-10 bg-white rounded-lg border border-neutral-200 flex items-center justify-center text-indigo-600 shadow-sm" data-sd-id="44">
+                        <iconify-icon icon="lucide:building-2" class="text-xl"></iconify-icon>
+                    </div>
+                    <div data-sd-id="45">
+                        <p class="text-[10px] font-bold text-[#9BA0A6] uppercase tracking-[0.2em]" data-sd-id="46">Selected Client</p>
+                        <h3 class="text-[14px] font-bold text-[#1A1F3A]" data-sd-id="47">Apex Systems Inc.</h3>
+                    </div>
+                    <button class="ml-2 text-[11px] font-bold text-blue-600 hover:underline" data-sd-id="48">Change</button>
+                </div>
+                
+                <div class="flex items-center gap-8" data-sd-id="49">
+                    <div class="text-right" data-sd-id="50">
+                        <p class="text-[10px] font-bold text-[#9BA0A6] uppercase tracking-[0.2em]" data-sd-id="51">Selected Projects</p>
+                        <h3 class="text-[14px] font-bold text-[#1A1F3A]" id="selected-count" data-sd-id="52">0 Items</h3>
+                    </div>
+                    <div class="h-8 w-px bg-neutral-200" data-sd-id="53"></div>
+                    <div class="text-right" data-sd-id="54">
+                        <p class="text-[10px] font-bold text-[#9BA0A6] uppercase tracking-[0.2em]" data-sd-id="55">Estimated Doc Length</p>
+                        <h3 class="text-[14px] font-bold text-[#1A1F3A]" data-sd-id="56">~14 Pages</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-8 no-scrollbar bg-white" data-sd-id="57">
+                <div class="max-w-5xl mx-auto" data-sd-id="58">
+                    <header class="mb-8" data-sd-id="59">
+                        <h2 class="text-[23.5px] font-bold text-[#1A1F3A] tracking-tight" data-sd-id="60">Select Active Projects</h2>
+                        <p class="text-[14px] text-[#6B7280] mt-1" data-sd-id="61">Which projects should be included in this document generation? You can select multiple.</p>
+                    </header>
+
+                    <!-- Project Grid -->
+                    <div class="grid grid-cols-2 gap-6" data-sd-id="62">
+                        
+                        <!-- Project 1 -->
+                        <div class="relative" data-sd-id="63">
+                            <input type="checkbox" id="proj-1" class="checkbox-custom absolute top-6 right-6 w-6 h-6 rounded-lg text-blue-600 focus:ring-0 z-10 cursor-pointer" data-sd-id="64">
+                            <label for="proj-1" class="block group cursor-pointer" data-sd-id="65">
+                                <div class="card-inner p-6 rounded-[24px] border border-neutral-200 project-card transition-all duration-300 h-full bg-white" data-sd-id="66">
+                                    <div class="flex justify-between items-start mb-4" data-sd-id="67">
+                                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300" data-sd-id="68">
+                                            <iconify-icon icon="lucide:code-2" class="text-2xl"></iconify-icon>
+                                        </div>
+                                        <span class="px-2.5 py-1 bg-emerald-50 text-emerald-600 text-[10px] font-bold rounded-md uppercase tracking-wider" data-sd-id="69">In Progress</span>
+                                    </div>
+                                    <h4 class="text-[16px] font-bold text-[#1A1F3A] mb-1" data-sd-id="70">Enterprise CRM Integration</h4>
+                                    <p class="text-[12px] text-[#6B7280] mb-6" data-sd-id="71">Core system overhaul and API layer modernization.</p>
+                                    
+                                    <div class="flex flex-wrap gap-2 mb-6" data-sd-id="72">
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="73">Next.js</span>
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="74">PostgreSQL</span>
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="75">Redis</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between pt-4 border-t border-neutral-100" data-sd-id="76">
+                                        <div class="flex items-center gap-2 text-neutral-400" data-sd-id="77">
+                                            <iconify-icon icon="lucide:calendar-range" class="text-sm"></iconify-icon>
+                                            <span class="text-[11px] font-medium" data-sd-id="78">Aug 2024 - Dec 2025</span>
+                                        </div>
+                                        <div class="flex -space-x-2" data-sd-id="79">
+                                            <div class="w-7 h-7 rounded-full bg-blue-100 border-2 border-white" data-sd-id="80"></div>
+                                            <div class="w-7 h-7 rounded-full bg-indigo-100 border-2 border-white" data-sd-id="81"></div>
+                                            <div class="w-7 h-7 rounded-full bg-neutral-50 border-2 border-white flex items-center justify-center text-[8px] font-bold text-neutral-400" data-sd-id="82">+3</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="relative" data-sd-id="83">
+                            <input type="checkbox" id="proj-2" class="checkbox-custom absolute top-6 right-6 w-6 h-6 rounded-lg text-blue-600 focus:ring-0 z-10 cursor-pointer" data-sd-id="84">
+                            <label for="proj-2" class="block group cursor-pointer" data-sd-id="85">
+                                <div class="card-inner p-6 rounded-[24px] border border-neutral-200 project-card transition-all duration-300 h-full bg-white" data-sd-id="86">
+                                    <div class="flex justify-between items-start mb-4" data-sd-id="87">
+                                        <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-colors duration-300" data-sd-id="88">
+                                            <iconify-icon icon="lucide:microscope" class="text-2xl"></iconify-icon>
+                                        </div>
+                                        <span class="px-2.5 py-1 bg-amber-50 text-amber-600 text-[10px] font-bold rounded-md uppercase tracking-wider" data-sd-id="89">Testing</span>
+                                    </div>
+                                    <h4 class="text-[16px] font-bold text-[#1A1F3A] mb-1" data-sd-id="90">AI Search &amp; Discovery Layer</h4>
+                                    <p class="text-[12px] text-[#6B7280] mb-6" data-sd-id="91">Implementing vector-based internal documentation search.</p>
+                                    
+                                    <div class="flex flex-wrap gap-2 mb-6" data-sd-id="92">
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="93">OpenAI API</span>
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="94">Pinecone</span>
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="95">Python</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between pt-4 border-t border-neutral-100" data-sd-id="96">
+                                        <div class="flex items-center gap-2 text-neutral-400" data-sd-id="97">
+                                            <iconify-icon icon="lucide:calendar-range" class="text-sm"></iconify-icon>
+                                            <span class="text-[11px] font-medium" data-sd-id="98">May 2025 - Nov 2025</span>
+                                        </div>
+                                        <div class="flex -space-x-2" data-sd-id="99">
+                                            <div class="w-7 h-7 rounded-full bg-purple-100 border-2 border-white" data-sd-id="100"></div>
+                                            <div class="w-7 h-7 rounded-full bg-pink-100 border-2 border-white" data-sd-id="101"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Project 3 -->
+                        <div class="relative" data-sd-id="102">
+                            <input type="checkbox" id="proj-3" class="checkbox-custom absolute top-6 right-6 w-6 h-6 rounded-lg text-blue-600 focus:ring-0 z-10 cursor-pointer" data-sd-id="103">
+                            <label for="proj-3" class="block group cursor-pointer" data-sd-id="104">
+                                <div class="card-inner p-6 rounded-[24px] border border-neutral-200 project-card transition-all duration-300 h-full bg-white" data-sd-id="105">
+                                    <div class="flex justify-between items-start mb-4" data-sd-id="106">
+                                        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300" data-sd-id="107">
+                                            <iconify-icon icon="lucide:globe" class="text-2xl"></iconify-icon>
+                                        </div>
+                                        <span class="px-2.5 py-1 bg-blue-50 text-blue-600 text-[10px] font-bold rounded-md uppercase tracking-wider" data-sd-id="108">Deployed</span>
+                                    </div>
+                                    <h4 class="text-[16px] font-bold text-[#1A1F3A] mb-1" data-sd-id="109">Global Logistics Portal</h4>
+                                    <p class="text-[12px] text-[#6B7280] mb-6" data-sd-id="110">Legacy migration to modern cloud-native architecture.</p>
+                                    
+                                    <div class="flex flex-wrap gap-2 mb-6" data-sd-id="111">
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="112">AWS Lambda</span>
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="113">Terraform</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between pt-4 border-t border-neutral-100" data-sd-id="114">
+                                        <div class="flex items-center gap-2 text-neutral-400" data-sd-id="115">
+                                            <iconify-icon icon="lucide:calendar-range" class="text-sm"></iconify-icon>
+                                            <span class="text-[11px] font-medium" data-sd-id="116">Jan 2024 - Aug 2025</span>
+                                        </div>
+                                        <div class="flex -space-x-2" data-sd-id="117">
+                                            <div class="w-7 h-7 rounded-full bg-emerald-100 border-2 border-white" data-sd-id="118"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Project 4 (New Request) -->
+                        <div class="relative" data-sd-id="119">
+                            <input type="checkbox" id="proj-4" class="checkbox-custom absolute top-6 right-6 w-6 h-6 rounded-lg text-blue-600 focus:ring-0 z-10 cursor-pointer" data-sd-id="120">
+                            <label for="proj-4" class="block group cursor-pointer" data-sd-id="121">
+                                <div class="card-inner p-6 rounded-[24px] border border-neutral-200 project-card transition-all duration-300 h-full bg-white" data-sd-id="122">
+                                    <div class="flex justify-between items-start mb-4" data-sd-id="123">
+                                        <div class="w-12 h-12 bg-neutral-50 text-neutral-400 rounded-2xl flex items-center justify-center group-hover:bg-neutral-600 group-hover:text-white transition-colors duration-300" data-sd-id="124">
+                                            <iconify-icon icon="lucide:layers" class="text-2xl"></iconify-icon>
+                                        </div>
+                                        <span class="px-2.5 py-1 bg-neutral-50 text-neutral-400 text-[10px] font-bold rounded-md uppercase tracking-wider" data-sd-id="125">Planning</span>
+                                    </div>
+                                    <h4 class="text-[16px] font-bold text-[#1A1F3A] mb-1" data-sd-id="126">Mobile Commerce Engine</h4>
+                                    <p class="text-[12px] text-[#6B7280] mb-6" data-sd-id="127">Future-proofing the commerce backend for high-traffic events.</p>
+                                    
+                                    <div class="flex flex-wrap gap-2 mb-6" data-sd-id="128">
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="129">React Native</span>
+                                        <span class="px-2 py-0.5 bg-neutral-50 text-neutral-500 text-[10px] font-semibold border border-neutral-200 rounded-md" data-sd-id="130">Go</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between pt-4 border-t border-neutral-100" data-sd-id="131">
+                                        <div class="flex items-center gap-2 text-neutral-400" data-sd-id="132">
+                                            <iconify-icon icon="lucide:calendar-range" class="text-sm"></iconify-icon>
+                                            <span class="text-[11px] font-medium" data-sd-id="133">Q4 2025 - Q2 2026</span>
+                                        </div>
+                                        <div class="w-7 h-7 rounded-full bg-neutral-100 border-2 border-white flex items-center justify-center" data-sd-id="134">
+                                            <iconify-icon icon="lucide:user" class="text-[10px] text-neutral-400"></iconify-icon>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wizard Footer Action Bar (100px) -->
+            <footer class="h-[100px] border-t border-neutral-200 px-8 flex items-center justify-between bg-white z-40" data-sd-id="135">
+                <div class="flex items-center gap-6" data-sd-id="136">
+                    <button id="btn-back" class="h-[48px] px-8 bg-white border border-neutral-200 rounded-xl text-[14px] font-semibold text-[#6B7280] hover:bg-neutral-50 transition-all flex items-center gap-2 shadow-sm" data-sd-id="137">
+                        <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                        Back to Client
+                    </button>
+                    <div class="flex flex-col" data-sd-id="138">
+                        <span class="text-[10px] font-bold text-[#9BA0A6] uppercase tracking-widest" data-sd-id="139">Progress</span>
+                        <span class="text-[14px] font-bold text-[#1A1F3A]" data-sd-id="140">40% Complete</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4" data-sd-id="141">
+                    <button id="btn-save-draft" class="h-[48px] px-6 text-[14px] font-semibold text-neutral-500 hover:text-navy transition-colors" data-sd-id="142">
+                        Save as Draft
+                    </button>
+                    <button id="btn-next" disabled="" class="h-[48px] px-10 bg-neutral-100 text-neutral-400 rounded-xl text-[14px] font-bold cursor-not-allowed transition-all flex items-center gap-2 border border-neutral-200" data-sd-id="143">
+                        Continue to Services
+                        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('.checkbox-custom');
+        const nextBtn = document.getElementById('btn-next');
+        const selectedCount = document.getElementById('selected-count');
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const checked = Array.from(checkboxes).filter(c => c.checked);
+                const count = checked.length;
+                
+                selectedCount.textContent = `${count} Item${count !== 1 ? 's' : ''}`;
+                
+                if (count > 0) {
+                    nextBtn.disabled = false;
+                    nextBtn.classList.remove('bg-neutral-100', 'text-neutral-400', 'cursor-not-allowed', 'border-neutral-200');
+                    nextBtn.classList.add('zem-gradient', 'text-white', 'shadow-lg', 'shadow-blue-500/20', 'hover:brightness-110', 'border-transparent');
+                } else {
+                    nextBtn.disabled = true;
+                    nextBtn.classList.add('bg-neutral-100', 'text-neutral-400', 'cursor-not-allowed', 'border-neutral-200');
+                    nextBtn.classList.remove('zem-gradient', 'text-white', 'shadow-lg', 'shadow-blue-500/20', 'hover:brightness-110', 'border-transparent');
+                }
+            });
+        });
+
+        // Interactive effect for "Next" button click simulation
+        nextBtn.addEventListener('click', () => {
+            if(!nextBtn.disabled) {
+                nextBtn.innerHTML = `
+                    <iconify-icon icon="lucide:loader-2" class="animate-spin text-xl"></iconify-icon>
+                    <span>Saving selection...</span>
+                `;
+                setTimeout(() => {
+                    alert('Progressing to Step 3: Services Selection');
+                    window.location.reload();
+                }, 1000);
+            }
+        });
+    </script>
+
+</body></html>

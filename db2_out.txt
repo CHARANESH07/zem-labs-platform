@@ -1,0 +1,49 @@
+﻿AGREEMENTS: [{"number":"ZEM-AGR-2026-0002","status":"SUBMITTED","quotationRef":null,"clientId":"cmsr94rvy0005wg6cy8nwytdm","projectId":"cmsr9ykkg000bwg6czoxgq1nl"},{"number":"ZEM-AGR-2026-0003","status":"SUBMITTED","quotationRef":null,"clientId":"cmsr94rvy0005wg6cy8nwytdm","projectId":"cmsr9ykkg000bwg6czoxgq1nl"},{"number":"ZEM-AGR-2026-0004","status":"SUBMITTED","quotationRef":null,"clientId":"cmsr94rvy0005wg6cy8nwytdm","projectId":"cmsr9ykkg000bwg6czoxgq1nl"}]
+DOCUMENTS: [{"documentType":"PACK","documentNumber":"ZEM-PACK-2026-0001","status":"GENERATED","version":1},{"documentType":"INVOICE","documentNumber":"ZEM-INV-2026-0001","status":"GENERATED","version":1},{"documentType":"AGREEMENT","documentNumber":"ZEM-AGR-2026-0001","status":"GENERATED","version":1},{"documentType":"PACK","documentNumber":"ZEM-PACK-2026-0002","status":"GENERATED","version":1},{"documentType":"INVOICE","documentNumber":"ZEM-INV-2026-0002","status":"GENERATED","version":1},{"documentType":"QUOTATION","documentNumber":"ZEM-QTN-2026-0001","status":"GENERATED","version":1},{"documentType":"QUOTATION","documentNumber":"ZEM-QTN-2026-0002","status":"GENERATED","version":1},{"documentType":"QUOTATION","documentNumber":"ZEM-QTN-2026-0003","status":"GENERATED","version":1},{"documentType":"INVOICE","documentNumber":"ZEM-INV-2026-0003","status":"GENERATED","version":1},{"documentType":"RECEIPT","documentNumber":"ZEM-REC-2026-0003","status":"GENERATED","version":1},{"documentType":"QUOTATION","documentNumber":"ZEM-QTN-2026-0004","status":"GENERATED","version":1},{"documentType":"INVOICE","documentNumber":"ZEM-INV-2026-0004","status":"GENERATED","version":1},{"documentType":"RECEIPT","documentNumber":"ZEM-REC-2026-0004","status":"GENERATED","version":1},{"documentType":"AGREEMENT","documentNumber":"ZEM-AGR-2026-0002","status":"GENERATED","version":1},{"documentType":"LAWYER","documentNumber":"ZEM-AGR-2026-0003","status":"GENERATED","version":1},{"documentType":"SOW","documentNumber":"ZEM-SOW-2026-0001","status":"GENERATED","version":1},{"documentType":"PACK","documentNumber":"ZEM-PACK-2026-0003","status":"GENERATED","version":1},{"documentType":"INVOICE","documentNumber":"ZEM-INV-2026-0005","status":"GENERATED","version":1},{"documentType":"QUOTATION","documentNumber":"ZEM-QTN-2026-0005","status":"CANCELLED","version":1},{"documentType":"INVOICE","documentNumber":"ZEM-INV-2026-0006","status":"GENERATED","version":1},{"documentType":"AGREEMENT","documentNumber":"ZEM-AGR-2026-0004","status":"GENERATED","version":1}]
+QTN ZEM-QTN-2026-0003 items: []
+QTN ZEM-QTN-2026-0004 items: [{"d":"brand & logo design ","q":1,"r":120000,"a":120000}]
+QTN ZEM-QTN-2026-0005 items: [{"d":"brand & logo design ","q":1,"r":120000,"a":120000}]
+INV ZEM-INV-2026-0003 {"clientId":"cmsr94rvy0005wg6cy8nwytdm","projectId":"cmsr9ykkg000bwg6czoxgq1nl","quotationId":null,"agreementId":null}
+INV ZEM-INV-2026-0004 {"clientId":"cmsr94rvy0005wg6cy8nwytdm","projectId":"cmsr9ykkg000bwg6czoxgq1nl","quotationId":null,"agreementId":null}
+INV ZEM-INV-2026-0005 {"clientId":"cmsr94rvy0005wg6cy8nwytdm","projectId":"cmsr9ykkg000bwg6czoxgq1nl","quotationId":null,"agreementId":null}
+INV ZEM-INV-2026-0006 {"clientId":"cmsr94rvy0005wg6cy8nwytdm","projectId":"cmsr9ykkg000bwg6czoxgq1nl","quotationId":null,"agreementId":null}
+PAYMENTS: [{"id":"cmsr86mzx000awgp8ls3m91ya","amountPaise":2000000,"method":"UPI","utr":"SMOKEUTR2","status":"ACTIVE","amountInWords":"Twenty Thousand Rupees Only","balanceOutstandingPaise":null,"projectId":null,"invoiceId":null,"clientId":"demo-client-apex"},{"id":"cmsrafr2s000twg6cgf3ha59s","amountPaise":120000,"method":"UPI","utr":"darshan k","status":"CANCELLED","amountInWords":"One Thousand Two Hundred Rupees Only","balanceOutstandingPaise":null,"projectId":"cmsr9ykkg000bwg6czoxgq1nl","invoiceId":null,"clientId":"cmsr94rvy0005wg6cy8nwytdm"}]
+node : ERR 
+At line:1 char:1
++ node "C:\Users\chara\AppData\Local\Temp\opencode\dbcheck2.js" 2>&1 |  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERR :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Invalid `p.receipt.findMany()` invocation in
+C:\Users\chara\AppData\Local\Temp\opencode\dbcheck2.js:16:32
+
+  13 for (const i of invs) console.log("INV", i.number, JSON.stringify({ clientId: i.clientId, projectId: i.projectId, 
+quotationId: i.quotationId, agreementId: i.agreementId }));
+  14 const pays = await p.payment.findMany({ select: { id: true, amountPaise: true, method: true, utr: true, status: 
+true, amountInWords: true, balanceOutstandingPaise: true, projectId: true, invoiceId: true, clientId: true } });
+  15 console.log("PAYMENTS:", JSON.stringify(pays));
+ΓåÆ 16 const recs = await p.receipt.findMany({
+       include: {
+       ~~~~~~~
+         client: {
+           select: {
+             legalName: true
+           }
+         },
+         project: {
+           select: {
+             name: true
+           }
+         }
+       },
+       select: {
+       ~~~~~~
+         number: true,
+         clientId: true,
+         paymentId: true,
+         projectId: true
+       }
+     })
+
+Please either use `include` or `select`, but not both at the same time.

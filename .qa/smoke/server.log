@@ -1,0 +1,73 @@
+
+> zem-labs-platform@1.0.0 dev
+> next dev
+
+   ▲ Next.js 15.5.23
+   - Local:        http://localhost:3000
+   - Network:      http://10.114.167.28:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     · serverActions
+
+ ✓ Starting...
+ ✓ Ready in 12.7s
+ ✓ Compiled /middleware in 3.3s
+ ✓ Compiled (115 modules)
+ ○ Compiling /api/auth/login ...
+ ✓ Compiled /api/auth/login in 876ms (487 modules)
+ POST /api/auth/login 422 in 2281ms
+ POST /api/auth/login 422 in 24ms
+ POST /api/auth/login 200 in 193ms
+ ○ Compiling /api/generate ...
+ ✓ Compiled /api/generate in 5.1s (808 modules)
+ POST /api/generate 202 in 13789ms
+ POST /api/generate 202 in 67ms
+[pdf-queue] background job failed Error: page.pdf: Failed to parse parameter value: 40pt
+    at renderDocumentToPdf (src\server\pdf\render.ts:50:26)
+    at async processJob (src\server\jobs\pdf-queue.ts:58:23)
+  48 |   await page.setContent(html, { waitUntil: "networkidle" });
+  49 |
+> 50 |   const pdf = await page.pdf({
+     |                          ^
+  51 |     format: "A4",
+  52 |     printBackground: true,
+  53 |     margin: { top: "40pt", right: "45.4pt", bottom: "40pt", left: "45.4pt" }, {
+  log: []
+}
+[pdf-queue] background job failed Error: page.pdf: Failed to parse parameter value: 40pt
+    at renderDocumentToPdf (src\server\pdf\render.ts:50:26)
+    at async processJob (src\server\jobs\pdf-queue.ts:58:23)
+  48 |   await page.setContent(html, { waitUntil: "networkidle" });
+  49 |
+> 50 |   const pdf = await page.pdf({
+     |                          ^
+  51 |     format: "A4",
+  52 |     printBackground: true,
+  53 |     margin: { top: "40pt", right: "45.4pt", bottom: "40pt", left: "45.4pt" }, {
+  log: []
+}
+ ○ Compiling /api/jobs/[id] ...
+ ✓ Compiled /api/jobs/[id] in 512ms (810 modules)
+ GET /api/jobs/cmsr6niq70005wgc8exgvaf70 200 in 4978ms
+ GET /api/jobs/cmsr6niq70005wgc8exgvaf70 200 in 4985ms
+ GET /api/jobs/cmsr6niq70005wgc8exgvaf70 200 in 2506ms
+ GET /api/jobs/cmsr6nj0q000bwgc8ohwjkpbb 200 in 38ms
+ ✓ Compiled in 23ms
+ ✓ Compiled /api/generate in 272ms (609 modules)
+ POST /api/generate 202 in 549ms
+ POST /api/generate 202 in 38ms
+ POST /api/generate 202 in 92ms
+ ✓ Compiled /api/jobs/[id] in 143ms (611 modules)
+ GET /api/jobs/cmsr6q390000hwgc8a5pdduwk 200 in 229ms
+ GET /api/jobs/cmsr6niq70005wgc8exgvaf70 200 in 34ms
+ GET /api/jobs/cmsr6nj0q000bwgc8ohwjkpbb 200 in 31ms
+ POST /api/generate 202 in 92ms
+ POST /api/generate 202 in 97ms
+ GET /api/jobs/cmsr6qha1000pwgc8g472e66z 200 in 35ms
+ GET /api/jobs/cmsr6qha1000pwgc8g472e66z 200 in 36ms
+ GET /api/jobs/cmsr6qha1000pwgc8g472e66z 200 in 41ms
+ GET /api/jobs/cmsr6qhes000vwgc8ubkrul7n 200 in 24ms
+ ✓ Compiled /api/documents/[id]/download in 312ms (808 modules)
+ GET /api/documents/cmsr6qh9w000owgc8anqwoetr/download 200 in 6074ms
+ GET /api/documents/cmsr6qhem000uwgc8juocl17v/download 200 in 36ms
+ GET /api/documents/cmsr6q38v000gwgc8bmicrvr2/download 200 in 41ms
