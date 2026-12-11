@@ -24,9 +24,10 @@ export async function generateDocumentJob(input: GenerateJobInput) {
     },
   });
 
-  // Process immediately in-process (dev mode). In prod, a separate worker picks up PENDING jobs.
+  // Process in-process. Await it: serverless functions freeze once the handler
+  // returns, so fire-and-forget work is not guaranteed to finish on Vercel.
   if (process.env.QUEUE_DRIVER === "local") {
-    processJob(job.id).catch((e) => console.error("[pdf-queue] background job failed", e));
+    await processJob(job.id).catch((e) => console.error("[pdf-queue] background job failed", e));
   }
 
   return job;
