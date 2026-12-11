@@ -1,7 +1,8 @@
 // ZEM Labs platform — Prisma schema
 //
-// Cross-provider: `sqlite` for local dev, `postgresql` for staging/production
-// (Supabase). Change the datasource provider + DATABASE_URL to deploy.
+// PostgreSQL for local dev, staging and production (Neon/Supabase).
+// Point DATABASE_URL at a Postgres instance (Vercel is serverless: no SQLite).
+// Migrations in prisma/migrations are Postgres-specific.
 //
 // Conventions:
 //   - Money is stored as INTEGER "paise" (1 INR = 100 paise). Never floats.
@@ -15,7 +16,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
