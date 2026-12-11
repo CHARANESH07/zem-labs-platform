@@ -1,0 +1,9 @@
+.env
+.env.local
+.env.*.local
+.neon
+.next
+node_modules
+/storage
+/prisma/dev.db
+/prisma/dev.db-journal
