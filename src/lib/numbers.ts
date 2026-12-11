@@ -22,20 +22,14 @@ export async function allocateNumber(
   const name = `${documentType}:${year}`;
   const now = new Date();
 
-  const rows = await tx.$queryRawUnsafe<
+  const rows = await tx.$queryRaw<
     Array<{ currentValue: number }>
-  >(
-    `INSERT INTO "Sequence" (id, name, prefix, year, "currentValue", "updatedAt")
-     VALUES (?, ?, ?, ?, 1, ?)
-     ON CONFLICT("name") DO UPDATE SET "currentValue" = "Sequence"."currentValue" + 1, "updatedAt" = ?
-     RETURNING "currentValue"`,
-    crypto.randomUUID(),
-    name,
-    prefix,
-    year,
-    now,
-    now
-  );
+  >`
+    INSERT INTO "Sequence" (id, name, prefix, year, "currentValue", "updatedAt")
+    VALUES (${crypto.randomUUID()}, ${name}, ${prefix}, ${year}, 1, ${now})
+    ON CONFLICT("name") DO UPDATE SET "currentValue" = "Sequence"."currentValue" + 1, "updatedAt" = ${now}
+    RETURNING "currentValue"
+  `;
 
   const value = rows[0]?.currentValue ?? 1;
   return `${prefix}-${year}-${String(value).padStart(4, "0")}`;
