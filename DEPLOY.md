@@ -8,6 +8,13 @@ push to `main` deploys automatically.
 
 Vercel functions have no persistent disk, so SQLite cannot be used.
 
+This workspace is already linked to Neon project `super-night-42676600`
+(default branch `production`), and the schema is migrated and seeded. For
+Vercel, copy the pooled `DATABASE_URL` from the local `.env` file — never
+commit it.
+
+To set up a different database:
+
 1. Create a project at [neon.tech](https://neon.tech) (free tier is enough).
 2. Copy the **direct** (non-pooler) connection string for the one-time setup:
 
@@ -87,6 +94,10 @@ dev branch or local Postgres):
 ```powershell
 $env:DATABASE_URL="postgresql://..."; npx prisma migrate deploy; npm run dev
 ```
+
+If `*.neon.tech` does not resolve on your network (some DNS servers refuse it),
+set DNS to `8.8.8.8`/`1.1.1.1` or run the app/migrations in a Docker container
+with `--dns 8.8.8.8`.
 
 PDF rendering uses the locally installed Playwright Chromium
 (`npx playwright install chromium`); on Vercel it uses `@sparticuz/chromium`.

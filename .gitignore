@@ -29,6 +29,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # env files (secrets)
+.env
 .env.local
 .env.*.local
 !.env.example
@@ -52,3 +53,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.neon
